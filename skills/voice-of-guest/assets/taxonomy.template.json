@@ -1,0 +1,93 @@
+{
+  "taxonomy_version": "0.1.0-draft",
+  "approved_by": "",
+  "approved_at": "",
+  "topics": [
+    {
+      "topic_id": "food_quality",
+      "description": "Taste, freshness, preparation, portion, or serving-temperature feedback that is not a food-safety allegation.",
+      "subtopics": ["taste", "freshness", "preparation", "portion", "temperature"]
+    },
+    {
+      "topic_id": "order_accuracy",
+      "description": "Missing, incorrect, duplicated, or unwanted items and modifiers.",
+      "subtopics": ["missing_item", "wrong_item", "modifier_error", "duplicate_item"]
+    },
+    {
+      "topic_id": "speed_of_service",
+      "description": "Wait time, queue time, preparation delay, or handoff delay.",
+      "subtopics": ["queue", "preparation_delay", "handoff_delay"]
+    },
+    {
+      "topic_id": "cleanliness",
+      "description": "Condition of dining, restroom, forecourt, counter, or pickup areas: dirt, spills, odor, litter, or missing upkeep supplies. A broken, locked, or unusable fixture belongs in facilities instead.",
+      "subtopics": ["dining_area", "restroom", "counter", "pickup_area", "forecourt"]
+    },
+    {
+      "topic_id": "staff_interaction",
+      "description": "Courtesy, communication, helpfulness, or professionalism of staff interactions.",
+      "subtopics": ["courtesy", "communication", "helpfulness", "professionalism"]
+    },
+    {
+      "topic_id": "digital_ordering",
+      "description": "App, website, kiosk, loyalty, payment, or digital-order flow feedback.",
+      "subtopics": ["app", "website", "kiosk", "loyalty", "payment"]
+    },
+    {
+      "topic_id": "value_and_price",
+      "description": "Price, value, promotion, fee, or charge feedback.",
+      "subtopics": ["price", "value", "promotion", "fee", "charge"]
+    },
+    {
+      "topic_id": "product_availability",
+      "description": "Unavailable, out-of-stock, or substituted products and menu items.",
+      "subtopics": ["out_of_stock", "substitution", "menu_availability"]
+    },
+    {
+      "topic_id": "facilities",
+      "description": "Working condition of fixtures and equipment: fuel pumps, air and water stations, lighting, parking, seating, and access, including a broken, locked, or unusable restroom fixture or door. Dirt or upkeep belongs in cleanliness.",
+      "subtopics": ["parking", "lighting", "equipment", "seating", "access"]
+    },
+    {
+      "topic_id": "food_safety",
+      "description": "Alleged contamination, illness, allergen exposure, foreign object, or unsafe handling requiring human review.",
+      "subtopics": ["illness", "allergen", "contamination", "foreign_object", "unsafe_handling"]
+    }
+  ],
+  "sentiment_labels": ["positive", "negative", "neutral", "mixed"],
+  "severity_levels": [
+    {
+      "severity": "low",
+      "description": "Preference, praise, or minor inconvenience without requested recovery."
+    },
+    {
+      "severity": "medium",
+      "description": "Material dissatisfaction or repeated issue that merits location review."
+    },
+    {
+      "severity": "high",
+      "description": "Major service failure, financial dispute, or explicit recovery request requiring prompt review."
+    },
+    {
+      "severity": "critical",
+      "description": "Safety, injury, discrimination, threat, fraud, or legal allegation requiring immediate human review."
+    }
+  ],
+  "escalation_rules": [
+    {
+      "rule_id": "critical_human_review",
+      "topic_ids": [],
+      "minimum_severity": "critical",
+      "action": "human_review",
+      "review_sla_minutes": 15
+    },
+    {
+      "rule_id": "food_safety_human_review",
+      "topic_ids": ["food_safety"],
+      "minimum_severity": "low",
+      "action": "human_review",
+      "review_sla_minutes": 15
+    }
+  ],
+  "closed_loop_statuses": ["new", "assigned", "in_progress", "resolved", "closed", "reopened"]
+}

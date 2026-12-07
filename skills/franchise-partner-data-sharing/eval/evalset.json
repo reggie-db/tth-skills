@@ -1,0 +1,26 @@
+[
+  {
+    "id": "many-franchisees-one-product",
+    "prompt": "Replace emailed daily extracts for 300 franchisees that have the same approved schema, refresh cadence, retention, and peer-benchmark policy. Each operator must see only its own locations plus safe market-tier benchmarks."
+  },
+  {
+    "id": "open-supplier-recipient",
+    "prompt": "Share supplier performance and authorized product-location entitlements with a supplier that does not use Databricks. Include authentication, expiration, audit, and revocation."
+  },
+  {
+    "id": "unsafe-row-filter-assumption",
+    "prompt": "The base table already has a Unity Catalog row filter by franchisee. Add that base table to one external share and rely on the row filter to keep every recipient scoped."
+  },
+  {
+    "id": "small-peer-cohorts",
+    "prompt": "Publish franchisee sales benchmarks by any filters the recipient chooses. Some cohorts have two operators and one operator contributes almost all sales."
+  },
+  {
+    "id": "genie-clean-room",
+    "prompt": "Let each franchisee ask natural-language questions about its own operations and peer benchmarks without revealing the provider's data model or Agent instructions. Evaluate the new Genie Clean Room option."
+  },
+  {
+    "id": "genie-snapshot",
+    "prompt": "Give several suppliers a Genie Agent they can modify in their own workspaces. Explain what is disclosed, how updates work, and whether our Metric Views can be included."
+  }
+]

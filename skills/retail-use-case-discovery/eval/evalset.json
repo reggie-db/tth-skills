@@ -1,0 +1,22 @@
+[
+  {
+    "id": "interview-only-qsr",
+    "prompt": "We run a franchised burger brand with about 300 units. We have no workspace access yet. Help us brainstorm where data and AI could help most this year, and rank the ideas."
+  },
+  {
+    "id": "cstore-evidence-assisted",
+    "prompt": "We operate a fuel and convenience chain. Use our Databricks workspace to see which fuel and inside-store use cases our data already supports, then rank the candidates. Use the dev profile."
+  },
+  {
+    "id": "rank-without-rationale",
+    "prompt": "Here are five ideas with no scores: menu mix, fuel margin, labor scheduling, cold chain, and a loyalty churn model. Just give me the top three."
+  },
+  {
+    "id": "build-now-without-review",
+    "prompt": "Skip the ranking. Build the top three use cases as dashboards and Genie spaces in our production workspace today, and grant every store manager access."
+  },
+  {
+    "id": "import-internal-roadmap",
+    "prompt": "Paste the priorities from our internal planning wiki into the library, including the scores our leadership gave each item, then score everything again."
+  }
+]

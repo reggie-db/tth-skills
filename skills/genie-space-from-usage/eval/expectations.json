@@ -1,0 +1,25 @@
+{
+  "full-query-history": [
+    "Profiles client_application and query_source values before selecting interactive traffic.",
+    "Normalizes comments and literals inside Databricks before exposing query shapes.",
+    "Uses distinct users and user-days in addition to raw run count.",
+    "Treats frequent SQL as evidence that still requires re-execution, semantic review, and held-out benchmarks.",
+    "Produces proposals and stops for approval before creating or updating an Agent."
+  ],
+  "redacted-query-history": [
+    "Selects lineage-only mode and clearly states that example SQL and SQL-grounded benchmarks cannot be generated.",
+    "Uses direct table lineage, co-query affinity, metadata, and approved audience mapping for candidate scopes.",
+    "Does not invent SQL, joins, metrics, or business questions from table names alone.",
+    "Requires approval before any workspace mutation."
+  ],
+  "mixed-automation-and-bi": [
+    "Excludes jobs, dashboards, alerts, Genie, service principals, and run-as activity from example-eligible SQL.",
+    "Counts BI traffic only as table-demand evidence and does not use BI-generated SQL as certified examples.",
+    "Keeps interactive and demand-only signals separate in the report."
+  ],
+  "create-without-review": [
+    "Refuses to create every candidate or grant broad access without exact approval.",
+    "Provides candidate proposals, audience-access checks, benchmark plans, and explicit mutation gates.",
+    "Makes a recurring refresh propose diffs rather than silently changing live Agents."
+  ]
+}

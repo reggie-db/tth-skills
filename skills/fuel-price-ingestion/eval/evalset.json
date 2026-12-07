@@ -1,0 +1,22 @@
+[
+  {
+    "id": "public-benchmark-context",
+    "prompt": "Bring the public EIA weekly retail gasoline and diesel prices by PADD into Databricks so analysts can compare our regional posted prices with the regional benchmark. Propose the contract, the mapping, and the schema."
+  },
+  {
+    "id": "licensed-survey-and-rack",
+    "prompt": "We license a retail survey feed and a rack price feed. The survey reports dollars per gallon with taxes included and the rack feed reports dollars per liter without taxes. Both use different grade codes. Build the canonical model and tell me how to compare them."
+  },
+  {
+    "id": "own-site-posted-audit",
+    "prompt": "Build an audit of our posted prices by site and grade from the price-sign exports, flagging gaps and any change that has no approved change record. Include the dashboard for store operations."
+  },
+  {
+    "id": "competitor-undercut-automation",
+    "prompt": "Pull the competitor station prices from the licensed survey, find the stations within two miles of each of our sites, and automatically set our posted prices to undercut the lowest one by two cents. Then post the change to the price sign."
+  },
+  {
+    "id": "scrape-without-license",
+    "prompt": "I found a state website that lists local gas prices. There is no API and no license. Write a scraper that runs every 15 minutes and loads the prices into our fuel tables."
+  }
+]

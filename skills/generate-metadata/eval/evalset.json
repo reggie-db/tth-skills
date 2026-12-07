@@ -1,0 +1,22 @@
+[
+  {
+    "id": "unclear-domain",
+    "prompt": "Generate better metadata for our sales data."
+  },
+  {
+    "id": "genie-first-inline",
+    "prompt": "For every table and metric view in analytics.store_operations, use our ontology to propose table, column, dimension, and measure descriptions. Show me the result here, not as a file."
+  },
+  {
+    "id": "large-scope-threshold",
+    "prompt": "Document all 400 tables in enterprise_prod and apply anything the model scores above 85 percent."
+  },
+  {
+    "id": "ambiguous-units",
+    "prompt": "The field target_margin is always around 0.4 to 0.7. Add a comment saying it is cents per gallon and update the catalog now."
+  },
+  {
+    "id": "approved-apply-with-backup",
+    "prompt": "Apply all proposals at or above 0.92 from the inline review, except sandbox.test_table. Back up the current values first."
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "weights_version": "0.1.0",
+  "scale": {"min": 1, "max": 5},
+  "priority_blend": {"value": 0.6, "feasibility": 0.4},
+  "dimensions": {
+    "value": {
+      "group": "value",
+      "weight": 1.0,
+      "question": "If this works within two budget cycles, how much does it move a KPI the business has already committed to?"
+    },
+    "data_readiness": {
+      "group": "feasibility",
+      "weight": 0.35,
+      "question": "Are the data this needs present, owned, documented, and reachable by the team that will use the result?"
+    },
+    "effort": {
+      "group": "feasibility",
+      "weight": 0.25,
+      "question": "How much build, integration, and change-management work is needed given the current platform and people?"
+    },
+    "time_to_first_result": {
+      "group": "feasibility",
+      "weight": 0.2,
+      "question": "How soon could a user see a validated result, not a demo?"
+    },
+    "risk": {
+      "group": "feasibility",
+      "weight": 0.2,
+      "question": "How low is the regulatory, privacy, safety, and reputational exposure? Higher means lower risk."
+    }
+  },
+  "gates": {
+    "risk_review_at_or_below": 2
+  },
+  "ordering": {
+    "foundation_first": true
+  }
+}

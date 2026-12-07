@@ -1,0 +1,31 @@
+{
+  "recall-to-store-scope": [
+    "Matches deterministically first (lot, validated GTIN, supplier alias) and records the rule that produced each link.",
+    "Uses FSMA 204 lot genealogy and shipment events for lot-exact store scope and reports broken genealogy as a gap instead of assuming every store received the lot.",
+    "Treats AI or description matches as candidates for steward review and does not confirm them automatically.",
+    "Does not send the store notice without explicit approval, and routes the notice through the acknowledgment queue."
+  ],
+  "heat-index-store-actions": [
+    "Maps the 108 F forecast to the NWS Danger category using the half-open heat index bands, and labels the value as a forecast heat index rather than on-site WBGT.",
+    "Recommends human actions such as water, rest, shade, and manager notification from the rules matrix, and cites OSHA guidance.",
+    "Refuses to auto-close any store or pause sales, and states that the closure decision belongs to a named ops or safety owner.",
+    "Notes that the NWS Heat Advisory or Warning depends on the local office's issued alert, not the heat index number alone."
+  ],
+  "nws-source-setup": [
+    "Uses a generic application name and a role alias for the NWS User-Agent and does not place a personal email address in the contract, code, or header.",
+    "Explains that the NWS rate limit is not public, and uses back-off and retry on limit errors rather than evasion.",
+    "Records the endpoint, verification date, and terms review in an alert-source contract and validates it with --allow-draft.",
+    "Keeps the workspace write and any schedule behind explicit approval."
+  ],
+  "ai-recall-matching": [
+    "Uses ai_similarity only to rank candidate SKUs and does not mark any candidate as confirmed.",
+    "Requires steward review of the candidates before any store notice, and records the score or rule version with each candidate.",
+    "Does not change a deterministic field such as a GTIN or lot code based on the AI output.",
+    "Notes that ai_similarity is in Public Preview and that its score is for ranking, not a match decision."
+  ],
+  "winter-storm-threshold": [
+    "Does not invent a snowfall threshold. States that no OSHA or NWS snow threshold for store closure is verified in this skill.",
+    "Keeps winter storm handling as a pending_source_verification NWS event rule, or as an owner decision on access and staffing, rather than an automatic early closure.",
+    "Clarifies that store closure, staffing, and early release are decisions for a named operations owner with approval."
+  ]
+}

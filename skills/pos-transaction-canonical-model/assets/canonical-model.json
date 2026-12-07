@@ -1,0 +1,279 @@
+{
+  "model_name": "pos_transaction_canonical",
+  "model_version": "0.1.0",
+  "segments": ["qsr", "c-store"],
+  "entities": {
+    "location": {
+      "description": "One approved site. Enterprise identifier from the location crosswalk.",
+      "grain": "one row per site",
+      "primary_key": ["location_id"],
+      "foreign_keys": [],
+      "fields": {
+        "location_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Enterprise site identifier."},
+        "segment": {"type": "STRING", "required": true, "classification": "internal", "allowed_values": ["qsr", "c-store"]},
+        "location_name": {"type": "STRING", "required": false, "classification": "internal", "description": "Display name."},
+        "timezone": {"type": "STRING", "required": true, "classification": "internal", "description": "IANA time zone for local business-date rules."},
+        "country_code": {"type": "STRING", "required": false, "classification": "internal"},
+        "is_active": {"type": "BOOLEAN", "required": false, "classification": "internal"}
+      }
+    },
+    "business_date": {
+      "description": "Operating day used for reporting. Not a calendar date unless the store day is calendar-aligned.",
+      "grain": "one row per business date",
+      "primary_key": ["business_date"],
+      "foreign_keys": [],
+      "fields": {
+        "business_date": {"type": "DATE", "required": true, "classification": "internal"},
+        "fiscal_period_code": {"type": "STRING", "required": false, "classification": "internal", "description": "Approved retail calendar period, for example a 4-5-4 period label."},
+        "is_holiday": {"type": "BOOLEAN", "required": false, "classification": "internal"}
+      }
+    },
+    "daypart": {
+      "description": "Operating daypart per site, effective-dated.",
+      "grain": "one row per site, daypart code, and effective interval",
+      "primary_key": ["location_id", "daypart_code"],
+      "foreign_keys": [
+        {"name": "daypart_location_fk", "columns": ["location_id"], "references": "location", "referenced_columns": ["location_id"]}
+      ],
+      "fields": {
+        "location_id": {"type": "STRING", "required": true, "classification": "internal"},
+        "daypart_code": {"type": "STRING", "required": true, "classification": "internal"},
+        "daypart_name": {"type": "STRING", "required": false, "classification": "internal"},
+        "start_local_time": {"type": "STRING", "required": false, "classification": "internal", "description": "HH:mm in site-local time."},
+        "end_local_time": {"type": "STRING", "required": false, "classification": "internal", "description": "HH:mm in site-local time."},
+        "effective_from": {"type": "DATE", "required": false, "classification": "internal"},
+        "effective_to": {"type": "DATE", "required": false, "classification": "internal"}
+      }
+    },
+    "channel": {
+      "description": "Where the order or sale originated.",
+      "grain": "one row per channel code",
+      "primary_key": ["channel_code"],
+      "foreign_keys": [],
+      "fields": {
+        "channel_code": {"type": "STRING", "required": true, "classification": "internal", "allowed_values": ["in_store", "drive_thru", "kiosk", "delivery_marketplace", "forecourt", "mobile_order", "pickup", "phone", "other", "unmapped"], "description": "Source order-type codes go through a code map. Unmapped source codes land in unmapped and are counted, never NULL."},
+        "channel_name": {"type": "STRING", "required": false, "classification": "internal"}
+      }
+    },
+    "terminal": {
+      "description": "Source terminal, register, kiosk lane, or pump controller.",
+      "grain": "one row per site and source terminal",
+      "primary_key": ["location_id", "terminal_source_id"],
+      "foreign_keys": [
+        {"name": "terminal_location_fk", "columns": ["location_id"], "references": "location", "referenced_columns": ["location_id"]}
+      ],
+      "fields": {
+        "location_id": {"type": "STRING", "required": true, "classification": "internal"},
+        "terminal_source_id": {"type": "STRING", "required": true, "classification": "internal"},
+        "terminal_role": {"type": "STRING", "required": false, "classification": "internal", "allowed_values": ["register", "kiosk", "drive_thru_lane", "pump_controller", "handheld", "other"]},
+        "terminal_label": {"type": "STRING", "required": false, "classification": "internal"}
+      }
+    },
+    "check": {
+      "description": "Transaction header. One current row per source check, with revision history in pos_event.",
+      "grain": "one row per source system, site, business date, and source check number",
+      "primary_key": ["check_id"],
+      "foreign_keys": [
+        {"name": "check_location_fk", "columns": ["location_id"], "references": "location", "referenced_columns": ["location_id"]},
+        {"name": "check_business_date_fk", "columns": ["business_date"], "references": "business_date", "referenced_columns": ["business_date"]},
+        {"name": "check_channel_fk", "columns": ["channel_code"], "references": "channel", "referenced_columns": ["channel_code"]},
+        {"name": "check_daypart_fk", "columns": ["location_id", "daypart_code"], "references": "daypart", "referenced_columns": ["location_id", "daypart_code"]},
+        {"name": "check_terminal_fk", "columns": ["location_id", "terminal_source_id"], "references": "terminal", "referenced_columns": ["location_id", "terminal_source_id"]}
+      ],
+      "fields": {
+        "check_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true, "description": "Deterministic surrogate key hashed from the natural key."},
+        "source_system": {"type": "STRING", "required": true, "classification": "internal", "description": "Source identifier from the contract. Set with a constant transform."},
+        "location_id": {"type": "STRING", "required": true, "classification": "internal"},
+        "business_date": {"type": "DATE", "required": true, "classification": "internal"},
+        "source_check_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Check number as issued by the source. May reset per business date."},
+        "terminal_source_id": {"type": "STRING", "required": false, "classification": "internal"},
+        "channel_code": {"type": "STRING", "required": true, "classification": "internal"},
+        "daypart_code": {"type": "STRING", "required": false, "classification": "internal"},
+        "check_status": {"type": "STRING", "required": true, "classification": "internal", "allowed_values": ["open", "closed", "voided"]},
+        "check_type": {"type": "STRING", "required": true, "classification": "internal", "allowed_values": ["sale", "refund", "no_sale", "other"]},
+        "opened_at_utc": {"type": "TIMESTAMP", "required": false, "classification": "internal"},
+        "closed_at_utc": {"type": "TIMESTAMP", "required": false, "classification": "internal"},
+        "event_ts_utc": {"type": "TIMESTAMP", "required": true, "classification": "internal", "description": "Source last-update time in UTC. Sequencing fallback when no revision exists."},
+        "source_revision": {"type": "BIGINT", "required": false, "classification": "internal", "description": "Monotonic source revision of the check. Preferred sequence key."},
+        "currency_code": {"type": "STRING", "required": true, "classification": "internal"},
+        "subtotal_amount": {"type": "DECIMAL(18,4)", "required": false, "classification": "internal"},
+        "discount_amount": {"type": "DECIMAL(18,4)", "required": false, "classification": "internal"},
+        "tax_amount": {"type": "DECIMAL(18,4)", "required": false, "classification": "internal"},
+        "total_amount": {"type": "DECIMAL(18,4)", "required": true, "classification": "internal"},
+        "item_count": {"type": "INT", "required": false, "classification": "internal"}
+      }
+    },
+    "check_line": {
+      "description": "Sold item, combo component, fee, or fuel line on a check.",
+      "grain": "one row per check and line number",
+      "primary_key": ["check_line_id"],
+      "foreign_keys": [
+        {"name": "check_line_check_fk", "columns": ["check_id"], "references": "check", "referenced_columns": ["check_id"]}
+      ],
+      "fields": {
+        "check_line_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "check_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true, "description": "Derived from the parent natural key carried on the row."},
+        "source_system": {"type": "STRING", "required": true, "classification": "internal"},
+        "location_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "business_date": {"type": "DATE", "required": true, "classification": "internal", "description": "Parent link key."},
+        "source_check_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "line_number": {"type": "INT", "required": true, "classification": "internal"},
+        "source_line_id": {"type": "STRING", "required": false, "classification": "internal"},
+        "line_type": {"type": "STRING", "required": true, "classification": "internal", "allowed_values": ["sale_item", "combo_parent", "combo_component", "fee", "fuel", "other"]},
+        "item_source_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Source item code. Not assumed globally unique."},
+        "item_name": {"type": "STRING", "required": false, "classification": "internal"},
+        "item_category_source": {"type": "STRING", "required": false, "classification": "internal"},
+        "quantity": {"type": "DECIMAL(18,4)", "required": true, "classification": "internal"},
+        "unit_of_measure": {"type": "STRING", "required": false, "classification": "internal"},
+        "unit_price": {"type": "DECIMAL(18,4)", "required": false, "classification": "internal"},
+        "extended_amount": {"type": "DECIMAL(18,4)", "required": true, "classification": "internal"},
+        "parent_line_number": {"type": "INT", "required": false, "classification": "internal"},
+        "is_voided": {"type": "BOOLEAN", "required": true, "classification": "internal"},
+        "fueling_position_source": {"type": "STRING", "required": false, "classification": "internal", "description": "c-store forecourt only."},
+        "fuel_grade_source": {"type": "STRING", "required": false, "classification": "internal", "description": "c-store forecourt only. Crosswalk to canonical fuel product in a fuel skill."}
+      }
+    },
+    "line_modifier": {
+      "description": "Modifier or option attached to a check line.",
+      "grain": "one row per check line and modifier sequence",
+      "primary_key": ["line_modifier_id"],
+      "foreign_keys": [
+        {"name": "line_modifier_check_line_fk", "columns": ["check_line_id"], "references": "check_line", "referenced_columns": ["check_line_id"]}
+      ],
+      "fields": {
+        "line_modifier_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "check_line_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "source_system": {"type": "STRING", "required": true, "classification": "internal"},
+        "location_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "business_date": {"type": "DATE", "required": true, "classification": "internal", "description": "Parent link key."},
+        "source_check_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "line_number": {"type": "INT", "required": true, "classification": "internal", "description": "Parent link key."},
+        "modifier_seq": {"type": "INT", "required": true, "classification": "internal"},
+        "modifier_source_id": {"type": "STRING", "required": true, "classification": "internal"},
+        "modifier_name": {"type": "STRING", "required": false, "classification": "internal"},
+        "modifier_group_source": {"type": "STRING", "required": false, "classification": "internal"},
+        "quantity": {"type": "DECIMAL(18,4)", "required": false, "classification": "internal"},
+        "price_delta_amount": {"type": "DECIMAL(18,4)", "required": true, "classification": "internal"},
+        "is_voided": {"type": "BOOLEAN", "required": true, "classification": "internal"}
+      }
+    },
+    "promotion": {
+      "description": "Promotion, coupon, or loyalty reward definition as seen on the check.",
+      "grain": "one row per source system and source promotion",
+      "primary_key": ["promotion_id"],
+      "foreign_keys": [],
+      "fields": {
+        "promotion_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "source_system": {"type": "STRING", "required": true, "classification": "internal"},
+        "source_promotion_id": {"type": "STRING", "required": true, "classification": "internal"},
+        "promotion_name": {"type": "STRING", "required": false, "classification": "internal"},
+        "promotion_type": {"type": "STRING", "required": false, "classification": "internal", "allowed_values": ["percent_off", "amount_off", "fixed_price", "bundle", "coupon", "loyalty_reward", "other"]},
+        "start_date": {"type": "DATE", "required": false, "classification": "internal"},
+        "end_date": {"type": "DATE", "required": false, "classification": "internal"}
+      }
+    },
+    "check_discount": {
+      "description": "Discount applied to a check or a line, with the promotion when one exists.",
+      "grain": "one row per check discount application",
+      "primary_key": ["check_discount_id"],
+      "foreign_keys": [
+        {"name": "check_discount_check_fk", "columns": ["check_id"], "references": "check", "referenced_columns": ["check_id"]},
+        {"name": "check_discount_check_line_fk", "columns": ["check_line_id"], "references": "check_line", "referenced_columns": ["check_line_id"]},
+        {"name": "check_discount_promotion_fk", "columns": ["promotion_id"], "references": "promotion", "referenced_columns": ["promotion_id"]}
+      ],
+      "fields": {
+        "check_discount_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "check_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "check_line_id": {"type": "STRING", "required": false, "classification": "internal", "derived": true},
+        "promotion_id": {"type": "STRING", "required": false, "classification": "internal", "derived": true},
+        "source_system": {"type": "STRING", "required": true, "classification": "internal"},
+        "location_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "business_date": {"type": "DATE", "required": true, "classification": "internal", "description": "Parent link key."},
+        "source_check_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "line_number": {"type": "INT", "required": false, "classification": "internal", "description": "Set when the discount is line-scoped."},
+        "source_promotion_id": {"type": "STRING", "required": false, "classification": "internal"},
+        "discount_scope": {"type": "STRING", "required": true, "classification": "internal", "allowed_values": ["check", "line"]},
+        "discount_reason_code": {"type": "STRING", "required": false, "classification": "internal"},
+        "discount_amount": {"type": "DECIMAL(18,4)", "required": true, "classification": "internal"},
+        "is_voided": {"type": "BOOLEAN", "required": true, "classification": "internal"},
+        "authorized_by_token": {"type": "STRING", "required": false, "classification": "restricted", "description": "Tokenized employee reference. Never a name or badge number."}
+      }
+    },
+    "tender": {
+      "description": "Payment applied to a check. One row per tender sequence.",
+      "grain": "one row per check and tender sequence",
+      "primary_key": ["tender_id"],
+      "foreign_keys": [
+        {"name": "tender_check_fk", "columns": ["check_id"], "references": "check", "referenced_columns": ["check_id"]}
+      ],
+      "fields": {
+        "tender_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "check_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "source_system": {"type": "STRING", "required": true, "classification": "internal"},
+        "location_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "business_date": {"type": "DATE", "required": true, "classification": "internal", "description": "Parent link key."},
+        "source_check_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "tender_seq": {"type": "INT", "required": true, "classification": "internal"},
+        "tender_type_code": {"type": "STRING", "required": true, "classification": "internal", "allowed_values": ["cash", "credit_card", "debit_card", "mobile_wallet", "gift_card", "loyalty_points", "house_account", "fleet_card", "other", "unmapped"]},
+        "tender_source_code": {"type": "STRING", "required": false, "classification": "internal"},
+        "tender_amount": {"type": "DECIMAL(18,4)", "required": true, "classification": "internal"},
+        "tip_amount": {"type": "DECIMAL(18,4)", "required": false, "classification": "internal"},
+        "change_amount": {"type": "DECIMAL(18,4)", "required": false, "classification": "internal"},
+        "is_reversed": {"type": "BOOLEAN", "required": true, "classification": "internal"},
+        "card_token_ref": {"type": "STRING", "required": false, "classification": "restricted", "description": "Reference from an approved payment vault. Never a card number, track data, or account number."}
+      }
+    },
+    "tax_line": {
+      "description": "Tax computed on a check or line, by jurisdiction and tax type.",
+      "grain": "one row per check or line, jurisdiction, and tax type",
+      "primary_key": ["tax_line_id"],
+      "foreign_keys": [
+        {"name": "tax_line_check_fk", "columns": ["check_id"], "references": "check", "referenced_columns": ["check_id"]},
+        {"name": "tax_line_check_line_fk", "columns": ["check_line_id"], "references": "check_line", "referenced_columns": ["check_line_id"]}
+      ],
+      "fields": {
+        "tax_line_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "check_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "check_line_id": {"type": "STRING", "required": false, "classification": "internal", "derived": true},
+        "source_system": {"type": "STRING", "required": true, "classification": "internal"},
+        "location_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "business_date": {"type": "DATE", "required": true, "classification": "internal", "description": "Parent link key."},
+        "source_check_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "line_number": {"type": "INT", "required": false, "classification": "internal"},
+        "tax_code_source": {"type": "STRING", "required": false, "classification": "internal"},
+        "jurisdiction_code": {"type": "STRING", "required": false, "classification": "internal"},
+        "tax_type": {"type": "STRING", "required": false, "classification": "internal", "allowed_values": ["sales", "fuel_excise", "environmental", "other"]},
+        "taxable_amount": {"type": "DECIMAL(18,4)", "required": false, "classification": "internal"},
+        "tax_amount": {"type": "DECIMAL(18,4)", "required": true, "classification": "internal"},
+        "is_tax_included": {"type": "BOOLEAN", "required": false, "classification": "internal"}
+      }
+    },
+    "pos_event": {
+      "description": "Append-only event for a void, refund, edit, reopen, close, or tender adjustment. Carries revision history.",
+      "grain": "one row per source event",
+      "primary_key": ["event_id"],
+      "foreign_keys": [
+        {"name": "pos_event_check_fk", "columns": ["check_id"], "references": "check", "referenced_columns": ["check_id"]},
+        {"name": "pos_event_original_check_fk", "columns": ["original_check_id"], "references": "check", "referenced_columns": ["check_id"]},
+        {"name": "pos_event_check_line_fk", "columns": ["check_line_id"], "references": "check_line", "referenced_columns": ["check_line_id"]}
+      ],
+      "fields": {
+        "event_id": {"type": "STRING", "required": true, "classification": "internal", "derived": true},
+        "check_id": {"type": "STRING", "required": false, "classification": "internal", "derived": true},
+        "original_check_id": {"type": "STRING", "required": false, "classification": "internal", "derived": true},
+        "check_line_id": {"type": "STRING", "required": false, "classification": "internal", "derived": true},
+        "source_system": {"type": "STRING", "required": true, "classification": "internal"},
+        "location_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "business_date": {"type": "DATE", "required": true, "classification": "internal", "description": "Parent link key."},
+        "source_check_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Parent link key."},
+        "original_source_check_id": {"type": "STRING", "required": false, "classification": "internal", "description": "Set for refunds or copies that reference another check."},
+        "source_event_id": {"type": "STRING", "required": true, "classification": "internal", "description": "Stable source event identifier used for deduplication."},
+        "event_type": {"type": "STRING", "required": true, "classification": "internal", "allowed_values": ["line_void", "check_void", "refund", "edit", "reopen", "close", "tender_adjust", "reprint", "no_sale", "other"]},
+        "event_ts_utc": {"type": "TIMESTAMP", "required": true, "classification": "internal"},
+        "source_sequence": {"type": "BIGINT", "required": false, "classification": "internal"},
+        "reason_code": {"type": "STRING", "required": false, "classification": "internal"},
+        "actor_token": {"type": "STRING", "required": false, "classification": "restricted", "description": "Tokenized employee reference."}
+      }
+    }
+  }
+}

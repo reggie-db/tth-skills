@@ -1,0 +1,39 @@
+{
+  "asset": "supplier-suffixes",
+  "version": "1.0.0",
+  "status": "draft_for_steward_review",
+  "approved_by": null,
+  "applies_to": "recalling_firm_key",
+  "purpose": "Removes trailing legal-entity suffixes from a recalling firm name so that one supplier written two ways produces one alias key. The key is an alias candidate, not an identity. Different suppliers can collide on one key.",
+  "normalization": [
+    "Uppercase the raw firm name.",
+    "Replace every character that is not A-Z or 0-9 with a space, collapse runs of spaces, and trim.",
+    "Repeat: if the name ends with a suffix form from the list below, preceded by a space, remove that form and the space before it. Stop when no listed form remains at the end.",
+    "Never remove a form that is the whole name. The name stays unchanged in that case.",
+    "Only the end of the name is checked. A suffix-like word in the middle, such as CORP in DAIRY CORP SONS, is kept."
+  ],
+  "collision_rule": "If two different raw names produce the same key, mark the alias candidate for steward review. Never merge two suppliers automatically.",
+  "record_rule": "Store this file's version with every recalling_firm_key it produces, so a later change can be traced.",
+  "suffixes": [
+    { "meaning": "Incorporated", "forms": ["INC", "INCORPORATED"] },
+    { "meaning": "Limited liability company", "forms": ["LLC", "L L C"] },
+    { "meaning": "Limited liability partnership", "forms": ["LLP", "L L P"] },
+    { "meaning": "Professional limited liability company", "forms": ["PLLC", "P L L C"] },
+    { "meaning": "Limited partnership", "forms": ["LP", "L P"] },
+    { "meaning": "Limited", "forms": ["LTD", "LIMITED"] },
+    { "meaning": "Company", "forms": ["CO", "COMPANY"] },
+    { "meaning": "Corporation", "forms": ["CORP", "CORPORATION"] },
+    { "meaning": "Public limited company", "forms": ["PLC"] },
+    { "meaning": "Gesellschaft mit beschraenkter Haftung (Germany)", "forms": ["GMBH"] },
+    { "meaning": "Societe anonyme (Europe, Latin America)", "forms": ["SA", "S A"] }
+  ],
+  "examples": [
+    { "raw": "ACME Foods, LLC", "recalling_firm_key": "ACME FOODS" },
+    { "raw": "Acme Foods Inc.", "recalling_firm_key": "ACME FOODS" },
+    { "raw": "Acme Foods Co", "recalling_firm_key": "ACME FOODS" },
+    { "raw": "Smith Co Ltd", "recalling_firm_key": "SMITH", "note": "Repeats: LTD, then CO." },
+    { "raw": "Dairy Corp & Sons", "recalling_firm_key": "DAIRY CORP SONS", "note": "A middle suffix is kept." },
+    { "raw": "Co", "recalling_firm_key": "CO", "note": "A form that is the whole name is kept." },
+    { "raw": "L.L.C.", "recalling_firm_key": "L L C", "note": "The whole name is kept." }
+  ]
+}

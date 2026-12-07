@@ -1,0 +1,338 @@
+{
+  "contract_version": "0.1.0-draft",
+  "status": "draft",
+  "approved_by": "",
+  "approved_at": "",
+  "synthetic_data": false,
+  "approved_uses": ["comp_set", "matched_control", "benchmark_cohort"],
+  "prohibited_uses": [
+    "protected_characteristic_inference",
+    "individual_guest_or_employee_inference",
+    "automated_pricing_or_site_decision",
+    "automated_franchisee_discipline"
+  ],
+  "entity": {
+    "entity_type": "store",
+    "key_field": "location_id",
+    "effective_from_field": "effective_from",
+    "effective_to_field": "effective_to"
+  },
+  "trade_area_definition": "unresolved",
+  "features": [
+    {
+      "feature_id": "format_type",
+      "family": "format_building",
+      "description": "Building and site format as recorded in the approved store master.",
+      "type": "categorical",
+      "allowed_values": ["freestanding", "inline", "end_cap", "travel_center", "kiosk", "drive_thru_only"],
+      "missing_policy": "require_value",
+      "weight": 2.0,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "has_drive_thru",
+      "family": "format_building",
+      "description": "Whether the store has an operating drive-thru lane.",
+      "type": "binary",
+      "missing_policy": "require_value",
+      "weight": 1.0,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "fuel_positions",
+      "family": "site_attributes",
+      "description": "Count of motor-fuel dispensing positions. Zero for stores without fuel.",
+      "type": "numeric",
+      "transform": "none",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 1.0,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "interior_sqft",
+      "family": "site_attributes",
+      "description": "Interior selling area in square feet.",
+      "type": "numeric",
+      "transform": "log1p",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 1.0,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "seating_seats",
+      "family": "site_attributes",
+      "description": "Dining seats available to guests.",
+      "type": "numeric",
+      "transform": "none",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 0.5,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "parking_spaces",
+      "family": "site_attributes",
+      "description": "Customer parking spaces on the site.",
+      "type": "numeric",
+      "transform": "log1p",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 0.5,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "ev_chargers",
+      "family": "site_attributes",
+      "description": "Public EV charging connectors on the site.",
+      "type": "numeric",
+      "transform": "none",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 0.25,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "car_wash",
+      "family": "site_attributes",
+      "description": "Whether an automatic or self-service car wash is operated on site.",
+      "type": "binary",
+      "missing_policy": "require_value",
+      "weight": 0.25,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "foodservice_type",
+      "family": "site_attributes",
+      "description": "Highest foodservice capability on site, from the approved equipment inventory.",
+      "type": "categorical",
+      "allowed_values": ["none", "grab_and_go", "limited_menu", "full_menu", "made_to_order_kitchen"],
+      "missing_policy": "require_value",
+      "weight": 1.5,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "census_region",
+      "family": "region_urbanicity",
+      "description": "Census region of the store.",
+      "type": "categorical",
+      "allowed_values": ["northeast", "midwest", "south", "west"],
+      "missing_policy": "require_value",
+      "weight": 1.0,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "climate_zone",
+      "family": "region_urbanicity",
+      "description": "Climate zone from an approved reference classification.",
+      "type": "categorical",
+      "allowed_values": ["cold", "mixed", "hot_humid", "hot_dry", "marine"],
+      "missing_policy": "require_value",
+      "weight": 0.5,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "urbanicity",
+      "family": "region_urbanicity",
+      "description": "Urbanicity class of the trade area from an approved classification.",
+      "type": "categorical",
+      "allowed_values": ["urban_core", "suburban", "exurban", "rural", "highway_corridor"],
+      "missing_policy": "require_value",
+      "weight": 1.5,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "trade_area_median_household_income",
+      "family": "trade_area_demographics",
+      "description": "Aggregate median household income for the trade area, from census-demographics-enrichment (acs5 median_household_income).",
+      "type": "numeric",
+      "transform": "log1p",
+      "aggregation_level": "trade_area_aggregate",
+      "individual_level": false,
+      "source": "census-demographics-enrichment v0.1.0 (metric median_household_income, acs5)",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 0.75,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "trade_area_population_density",
+      "family": "trade_area_demographics",
+      "description": "Aggregate residents per square mile in the trade area.",
+      "type": "numeric",
+      "transform": "log1p",
+      "aggregation_level": "trade_area_aggregate",
+      "individual_level": false,
+      "source": "census-demographics-enrichment v0.1.0 has population but no land-area metric. Add one by catalog version bump before use.",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 0.75,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "trade_area_commuter_share",
+      "family": "trade_area_demographics",
+      "description": "Aggregate share of trade-area workers who commute in from outside the area.",
+      "type": "numeric",
+      "transform": "none",
+      "aggregation_level": "trade_area_aggregate",
+      "individual_level": false,
+      "source": "none in census-demographics-enrichment v0.1.0 (workplace data is out of scope there). Source separately before use.",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 0.5,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "traffic_count_band",
+      "family": "traffic_channel_daypart",
+      "description": "Banded average daily traffic on the nearest approved road segment.",
+      "type": "ordinal",
+      "allowed_values": ["low", "medium", "high", "very_high"],
+      "missing_policy": "require_value",
+      "weight": 1.0,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "channel_mix_dine_in_share",
+      "family": "traffic_channel_daypart",
+      "description": "Share of transactions in the fixed structural window that are dine-in. Must not be derived from performance tiers.",
+      "type": "numeric",
+      "transform": "none",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 0.5,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "channel_mix_digital_share",
+      "family": "traffic_channel_daypart",
+      "description": "Share of transactions in the fixed structural window that are digital orders.",
+      "type": "numeric",
+      "transform": "none",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 0.5,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "daypart_breakfast_share",
+      "family": "traffic_channel_daypart",
+      "description": "Share of transactions in the breakfast daypart in the fixed structural window.",
+      "type": "numeric",
+      "transform": "none",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 0.5,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "daypart_late_night_share",
+      "family": "traffic_channel_daypart",
+      "description": "Share of transactions in the late-night daypart in the fixed structural window.",
+      "type": "numeric",
+      "transform": "none",
+      "missing_policy": "skip_feature_for_pair",
+      "weight": 0.25,
+      "role": "similarity"
+    },
+    {
+      "feature_id": "avg_weekly_sales",
+      "family": "performance_evaluation",
+      "description": "Trailing average weekly sales. Used only to evaluate cohorts, never to form them.",
+      "type": "numeric",
+      "transform": "none",
+      "missing_policy": "skip_feature_for_pair",
+      "role": "evaluation_only"
+    },
+    {
+      "feature_id": "avg_service_seconds",
+      "family": "performance_evaluation",
+      "description": "Trailing average service time. Used only to evaluate cohorts.",
+      "type": "numeric",
+      "transform": "none",
+      "missing_policy": "skip_feature_for_pair",
+      "role": "evaluation_only"
+    },
+    {
+      "feature_id": "order_accuracy_rate",
+      "family": "performance_evaluation",
+      "description": "Trailing order accuracy rate. Used only to evaluate cohorts.",
+      "type": "numeric",
+      "transform": "none",
+      "missing_policy": "skip_feature_for_pair",
+      "role": "evaluation_only"
+    }
+  ],
+  "rule_tiers": [
+    {
+      "tier_id": "travel_center",
+      "description": "Travel centers with a full site footprint.",
+      "conditions": [
+        {"feature_id": "format_type", "operator": "eq", "value": "travel_center"}
+      ]
+    },
+    {
+      "tier_id": "high_volume_fuel_corridor",
+      "description": "Eight or more fuel positions on a corridor or exurban site.",
+      "conditions": [
+        {"feature_id": "fuel_positions", "operator": "gte", "value": 8},
+        {"feature_id": "urbanicity", "operator": "in", "value": ["highway_corridor", "exurban"]}
+      ]
+    },
+    {
+      "tier_id": "fuel_standard",
+      "description": "Any other site with fuel positions.",
+      "conditions": [
+        {"feature_id": "fuel_positions", "operator": "gte", "value": 1}
+      ]
+    },
+    {
+      "tier_id": "urban_drive_thru_full_menu",
+      "description": "Drive-thru with full or made-to-order foodservice in an urban or suburban trade area.",
+      "conditions": [
+        {"feature_id": "has_drive_thru", "operator": "eq", "value": true},
+        {"feature_id": "foodservice_type", "operator": "in", "value": ["full_menu", "made_to_order_kitchen"]},
+        {"feature_id": "urbanicity", "operator": "in", "value": ["urban_core", "suburban"]}
+      ]
+    },
+    {
+      "tier_id": "drive_thru_standard",
+      "description": "Any other drive-thru store.",
+      "conditions": [
+        {"feature_id": "has_drive_thru", "operator": "eq", "value": true}
+      ]
+    },
+    {
+      "tier_id": "compact_no_drive_thru",
+      "description": "Inline, end-cap, or kiosk formats without fuel or a drive-thru.",
+      "conditions": [
+        {"feature_id": "format_type", "operator": "in", "value": ["inline", "end_cap", "kiosk"]}
+      ]
+    },
+    {
+      "tier_id": "other",
+      "description": "Catch-all for stores that match no earlier tier. Must remain last.",
+      "conditions": []
+    }
+  ],
+  "cohorting": {
+    "similarity_method": "gower",
+    "clustering_method": "k_prototypes",
+    "peer_count_k": 5,
+    "minimum_cohort_size": null,
+    "cluster_count_policy": "unresolved",
+    "stability": {
+      "bootstrap_iterations": 50,
+      "min_mean_jaccard": 0.6,
+      "silhouette_floor": 0.2
+    },
+    "assignment_versioning": true
+  },
+  "benchmark_sharing": {
+    "enabled": false,
+    "policy_reference": "",
+    "contributor_entity": "franchisee_id",
+    "exclude_recipient_before_threshold": true,
+    "min_distinct_contributors": null,
+    "dominant_contributor_policy": "unresolved"
+  },
+  "governance": {
+    "catalog": "replace_with_catalog",
+    "schema": "replace_with_schema",
+    "classification": "confidential",
+    "data_owner": "replace_with_data_owner",
+    "cohort_owner": "replace_with_cohort_owner",
+    "metric_view_reference": ""
+  }
+}

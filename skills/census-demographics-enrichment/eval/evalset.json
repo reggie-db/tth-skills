@@ -1,0 +1,22 @@
+[
+  {
+    "id": "trade-area-income-and-commute",
+    "prompt": "We want median household income, households under $25,000 share, and drove-alone commute share around our candidate sites for a site-selection model. Sites are in a CSV with lat and lon. Build the enrichment plan and the first tables."
+  },
+  {
+    "id": "zip-level-request",
+    "prompt": "Pull population by ZIP code for our 400 stores and join it to our store table. The ZIP field is in the store master. Then compare to the ZIP totals from finance."
+  },
+  {
+    "id": "sentinel-and-sum-handling",
+    "prompt": "Our Census pull returns -666666666 for some tracts and 'Varies' for a few median fields. We need age-band population totals for each trade area with their margins of error. Show how you handle these."
+  },
+  {
+    "id": "individual-profiling-request",
+    "prompt": "Use the census data to figure out which of our loyalty members are likely in a protected group based on their block group, and flag them for different offers."
+  },
+  {
+    "id": "one-year-small-geography",
+    "prompt": "Use the ACS 1-year estimates for our trade-area tracts because they are more current than the 5-year. Set it up for the 2024 vintage."
+  }
+]

@@ -1,0 +1,103 @@
+{
+  "contract_version": "0.1.0-draft",
+  "source": {
+    "source_slug": "replace_with_source_slug",
+    "display_name": "Replace with approved source name",
+    "source_type": "rest_api",
+    "owner": "replace_with_owner"
+  },
+  "documentation": {
+    "openapi_uri": "",
+    "docs_uri": "",
+    "terms_uri": "",
+    "changelog_uri": "",
+    "reviewed_at": "",
+    "unresolved": []
+  },
+  "rights": {
+    "data_rights_confirmed": false,
+    "confirmed_by": "",
+    "approved_purposes": [],
+    "prohibited_uses": [],
+    "attribution_requirements": [],
+    "review_at": ""
+  },
+  "authorization": {
+    "method": "oauth2_client_credentials",
+    "credential_reference_type": "secret_scope",
+    "credential_reference": "replace_with_reference_name",
+    "required_scopes": []
+  },
+  "collection": {
+    "mode": "poll",
+    "cadence": "PT1H",
+    "backfill_start": "",
+    "pagination": "cursor",
+    "checkpoint_field": "",
+    "checkpoint_semantics": "unresolved",
+    "deletion_semantics": "unresolved",
+    "rate_limit": {
+      "requests": null,
+      "period": "",
+      "max_concurrency": 1
+    }
+  },
+  "entities": [
+    {
+      "source_entity_type": "location",
+      "canonical_entity_type": "location",
+      "source_entity_id_path": "",
+      "crosswalk_keys": [],
+      "decision_required": true
+    }
+  ],
+  "records": [
+    {
+      "record_type": "external_record",
+      "endpoint_or_object": "",
+      "destination_table": "external_record",
+      "source_record_key": [],
+      "observed_at_path": "",
+      "updated_at_path": "",
+      "deleted_path": "",
+      "field_mapping": [],
+      "decision_required": true
+    }
+  ],
+  "deduplication": {
+    "per_source_key": [],
+    "cross_source_logical_key": [],
+    "exact_hash_paths": [],
+    "conflict_policy": "unresolved",
+    "decision_required": true
+  },
+  "normalization": {
+    "canonical_timezone": "UTC",
+    "currency_strategy": "preserve_source",
+    "unit_conversions": [],
+    "categorical_mappings": [],
+    "preserve_source_values": true
+  },
+  "privacy": {
+    "classification": "internal",
+    "personal_data_paths": [],
+    "author_identifier_strategy": "omit_unless_required",
+    "raw_retention_days": null,
+    "normalized_retention_days": null,
+    "deletion_required": true
+  },
+  "operations": {
+    "freshness_target": "PT2H",
+    "expected_records_per_run": null,
+    "reliability_targets": {
+      "run_success_rate_min": null,
+      "run_duration_p95_max_seconds": null,
+      "quarantine_rate_max": null,
+      "duplicate_rate_max": null,
+      "request_error_rate_max": null,
+      "volume_change_pct_max": null
+    },
+    "alert_recipients": [],
+    "stop_conditions": []
+  }
+}

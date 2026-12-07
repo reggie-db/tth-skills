@@ -1,0 +1,93 @@
+{
+  "contract_version": "0.1.0-draft",
+  "status": "draft",
+  "agreement": {
+    "agreement_reference": "replace_with_approved_agreement_reference",
+    "legal_owner": "replace_with_legal_owner",
+    "data_owner": "replace_with_data_owner",
+    "approved": false,
+    "approved_purposes": [],
+    "prohibited_uses": [],
+    "redistribution_policy": "unresolved",
+    "retention_days": null,
+    "termination_behavior": "unresolved"
+  },
+  "recipient": {
+    "recipient_slug": "replace_with_recipient_slug",
+    "organization_name": "Replace with recipient organization",
+    "partner_type": "franchisee",
+    "technical_owner": "replace_with_technical_owner",
+    "databricks_recipient": true,
+    "recipient_properties": {
+      "partner_id": "replace_with_partner_id"
+    }
+  },
+  "delivery": {
+    "mode": "opensharing_databricks",
+    "authentication": "databricks_identity",
+    "credential_reference": "",
+    "expires_on": "",
+    "refresh_cadence": "P1D"
+  },
+  "assets": [
+    {
+      "asset_name": "partner_daily_performance",
+      "asset_type": "dynamic_view",
+      "source_reference": "catalog.schema.approved_source",
+      "shared_name": "catalog.schema.partner_daily_performance",
+      "grain": ["partner_id", "location_id", "business_date"],
+      "allowed_columns": [],
+      "classification": "confidential",
+      "decision_required": true
+    }
+  ],
+  "scoping": {
+    "strategy": "current_recipient_dynamic_view",
+    "entitlement_reference": "catalog.schema.partner_entitlement",
+    "recipient_property_keys": ["partner_id"],
+    "effective_dated": true,
+    "provider_self_recipient_test_required": true,
+    "negative_scope_tests_required": true
+  },
+  "benchmark_policy": {
+    "enabled": true,
+    "policy_reference": "replace_with_approved_benchmark_policy",
+    "contributor_entity": "franchisee_id",
+    "exclude_recipient_before_threshold": true,
+    "k": null,
+    "approved_dimensions": [],
+    "approved_periods": [],
+    "suppress_entire_row_below_k": true,
+    "rounding_or_bucketing_policy": "unresolved",
+    "dominant_contributor_policy": "unresolved",
+    "complementary_suppression": true,
+    "differencing_tests_required": true,
+    "publish_peer_count": true,
+    "publish_policy_version": true
+  },
+  "genie": {
+    "mode": "none",
+    "safe_assets_only": true,
+    "separate_agent_per_recipient": true,
+    "daily_prompt_limit": null,
+    "beta_acknowledged": false,
+    "documentation_verified_on": "",
+    "conversation_audit_gap_acknowledged": false,
+    "adversarial_privacy_benchmarks_required": true,
+    "contains_metric_views": false
+  },
+  "operations": {
+    "access_review_cadence": "P90D",
+    "audit_retention_days": null,
+    "support_owner": "replace_with_support_owner",
+    "revocation_owner": "replace_with_revocation_owner",
+    "incident_procedure_reference": "replace_with_incident_procedure",
+    "stop_conditions": [],
+    "approvals": {
+      "recipient_creation": false,
+      "share_or_clean_room_creation": false,
+      "grants_and_credentials": false,
+      "schedule_enablement": false
+    }
+  }
+}

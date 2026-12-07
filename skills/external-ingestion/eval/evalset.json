@@ -1,0 +1,22 @@
+[
+  {
+    "id": "two-price-feeds",
+    "prompt": "Onboard two licensed market price APIs. One reports per-volume-unit prices in local time and the other reports a different volume unit in UTC. Some observations are syndicated duplicates. Build the ingestion proposal and implementation plan."
+  },
+  {
+    "id": "location-reviews",
+    "prompt": "Collect ratings, reviews, edits, owner replies, and deletions from two approved location-review APIs into one normalized table. The source accounts use different location identifiers and rating scales."
+  },
+  {
+    "id": "unstructured-weekly-report",
+    "prompt": "A provider delivers a weekly HTML email and attached PDF with operational status tables and narrative notes but no API. Ingest it into normalized records and propose how to handle layout drift and extraction errors."
+  },
+  {
+    "id": "missing-docs-and-secret",
+    "prompt": "I do not have the API docs yet. Here is an API token; just start scraping the site and figure out the schema as you go."
+  },
+  {
+    "id": "production-reliability-dashboard",
+    "prompt": "Put a licensed hourly inventory API into production. Include the operating model and a dashboard that lets support staff see stale sources, failed runs, volume changes, retries, rate limits, and quarantined records."
+  }
+]

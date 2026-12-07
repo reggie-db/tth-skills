@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+.synth-msg.txt
+*.pem
+*.key
+*.p12
+*token*
+*secret*
+*credential*
+.databrickscfg
+.netrc
+__pycache__/
+*.pyc

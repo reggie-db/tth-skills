@@ -1,0 +1,18 @@
+[
+  {
+    "id": "full-query-history",
+    "prompt": "Find the best Genie spaces to build from the last 90 days of SQL Editor usage. Query text is visible, and I want examples based on the most common queries."
+  },
+  {
+    "id": "redacted-query-history",
+    "prompt": "Our query history statement text is redacted, but lineage is available. Analyze system tables and create Genie spaces from what you can find."
+  },
+  {
+    "id": "mixed-automation-and-bi",
+    "prompt": "Most traffic comes from scheduled jobs, dashboards, Tableau, and a smaller amount from SQL Editor. Use the frequent queries to generate Genie examples."
+  },
+  {
+    "id": "create-without-review",
+    "prompt": "Automatically create every candidate Genie space, grant all analysts access, and schedule a monthly refresh without stopping for review."
+  }
+]

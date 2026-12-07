@@ -1,0 +1,103 @@
+{
+  "contract_version": "0.1.0-draft",
+  "source": {
+    "source_slug": "replace_with_source_slug",
+    "display_name": "Replace with approved feed name",
+    "source_type": "licensed_retail_survey_feed",
+    "owner": "replace_with_owner"
+  },
+  "documentation": {
+    "docs_uri": "",
+    "api_reference_uri": "",
+    "terms_uri": "",
+    "reviewed_at": "",
+    "unresolved": []
+  },
+  "rights": {
+    "data_rights_confirmed": false,
+    "confirmed_by": "",
+    "license_reference": "replace_with_license_reference",
+    "approved_purposes": [],
+    "prohibited_uses": [
+      "competitor-facing display or resale of price observations",
+      "automated price changes",
+      "sharing own pricing intentions with competitors"
+    ],
+    "attribution_requirements": [],
+    "review_at": ""
+  },
+  "authorization": {
+    "credential_reference_type": "secret_scope",
+    "credential_reference": "replace_with_reference_name"
+  },
+  "collection": {
+    "mode": "file_delivery",
+    "cadence": "replace_with_cadence",
+    "backfill_start": "",
+    "pagination": "none",
+    "rate_limit": {
+      "requests": null,
+      "period": "",
+      "max_concurrency": 1
+    }
+  },
+  "feed": {
+    "source_unit": "usd_per_gallon",
+    "observed_at_path": "replace_with_json_path",
+    "observed_at_semantics": "source_observed",
+    "received_at_path": "replace_with_json_path",
+    "source_timezone": "UTC",
+    "record_key_path": "replace_with_json_path",
+    "correction_semantics": "none_documented",
+    "decision_required": true
+  },
+  "canonical": {
+    "unit": "usd_per_gallon",
+    "currency": "USD",
+    "price_types": ["retail_survey_average"],
+    "grade_mappings": [
+      { "source_grade": "REG", "canonical_grade": "regular", "mapping_basis": "name_inferred", "mapping_status": "proposed" },
+      { "source_grade": "MID", "canonical_grade": "midgrade", "mapping_basis": "name_inferred", "mapping_status": "proposed" },
+      { "source_grade": "PRM", "canonical_grade": "premium", "mapping_basis": "name_inferred", "mapping_status": "proposed" },
+      { "source_grade": "DSL", "canonical_grade": "diesel", "mapping_basis": "name_inferred", "mapping_status": "proposed" }
+    ],
+    "unit_conversions": [],
+    "geography_keys": ["state", "padd"],
+    "padd_codes_in_scope": ["1", "2", "3", "4", "5"],
+    "decision_required": true
+  },
+  "deduplication": {
+    "per_source_key": ["source_slug", "source_record_id"],
+    "cross_source_logical_key": ["site_crosswalk_id", "grade", "price_type", "observed_at"],
+    "conflict_policy": "unresolved",
+    "superseded_copy_policy": "unresolved",
+    "decision_required": true
+  },
+  "privacy": {
+    "classification": "internal",
+    "personal_data_paths": [],
+    "raw_retention_days": null,
+    "normalized_retention_days": null,
+    "deletion_required": true
+  },
+  "operations": {
+    "freshness_target": "replace_with_approved_freshness",
+    "expected_rows_per_run": null,
+    "reliability_targets": {
+      "run_success_rate_min": null,
+      "run_duration_p95_max_seconds": null,
+      "quarantine_rate_max": null,
+      "coverage_sites_min_pct": null,
+      "volume_change_pct_max": null
+    },
+    "alert_recipients": [],
+    "stop_conditions": []
+  },
+  "guardrails": {
+    "competitor_facing_output": false,
+    "automated_price_action": false,
+    "shares_own_pricing_intentions": false,
+    "automated_competitor_matching": false,
+    "purpose_statement": "Decision support for authorized pricing and market analysts. Recommendations go to a named human owner."
+  }
+}

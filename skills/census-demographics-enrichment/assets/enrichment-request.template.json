@@ -1,0 +1,91 @@
+{
+  "contract_version": "0.1.0-draft",
+  "request": {
+    "request_id": "replace_with_request_id",
+    "purpose": "trade_area_scoring",
+    "description": "Replace with the approved analytic question and the decision it supports.",
+    "owner": "replace_with_owner",
+    "approved_by": ""
+  },
+  "rights_and_terms": {
+    "census_api_key_reference": {
+      "reference_type": "secret_scope",
+      "reference": "replace_with_secret_scope_and_key_name"
+    },
+    "terms_url": "https://www.census.gov/data/developers/about/terms-of-service.html",
+    "terms_acknowledged": false,
+    "attribution_text": "Source: U.S. Census Bureau, American Community Survey, 5-Year Estimates. Replace the vintage and table names with the ones used.",
+    "individual_inference_prohibited": true,
+    "decision_use_scope": "aggregate_area_only",
+    "restricted_uses": [
+      "identifying or profiling individuals or households",
+      "linking area estimates to individual customer, loyalty, or employee records to infer characteristics",
+      "discriminatory selection, pricing, staffing, or service decisions about people"
+    ]
+  },
+  "source_governance": {
+    "external_ingestion_contract_ref": "replace_with_contract_reference_or_null",
+    "raw_landing": "json_response_as_variant_with_run_audit",
+    "api_key_in_logs": "redacted_must_not_persist_full_request_url"
+  },
+  "vintage_policy": {
+    "dataset": "acs5",
+    "vintage_year": 2024,
+    "population_threshold_checked": false,
+    "population_threshold_evidence": "",
+    "decennial_cross_check": {
+      "enabled": true,
+      "dataset": "decennial_2020_pl",
+      "variable_id": "P1_001N"
+    },
+    "vintage_change_review": "required_before_comparing_years"
+  },
+  "geography": {
+    "levels": ["zcta", "tract", "block_group"],
+    "zip_definition": "zcta",
+    "zcta_vintage": "replace_with_vintage_confirmed_from_geography_metadata",
+    "boundary_source": "tiger_line_zcta520_or_tract_block_group_cartographic",
+    "zip_to_tract_crosswalk": {
+      "enabled": false,
+      "source": "hud_usps_zip_crosswalk",
+      "access_decision": "decision_required",
+      "terms_verified": false
+    }
+  },
+  "variables": {
+    "catalog_version": "0.1.0",
+    "metric_ids": ["total_population", "households", "median_household_income"],
+    "moe_policy": "carry_moe_and_derive_for_sums_and_ratios",
+    "reliability_cv_max_percent": null,
+    "reliability_thresholds_approved": false
+  },
+  "location_join": {
+    "input_table": "replace_with_store_or_site_table",
+    "latitude_column": "replace_with_latitude_column",
+    "longitude_column": "replace_with_longitude_column",
+    "h3_resolution": 8,
+    "k_ring": 1,
+    "allocation": "area_weighted",
+    "approximation_disclosed": false,
+    "max_points_per_run": null
+  },
+  "outputs": {
+    "bronze_table": "replace_with_catalog.schema.census_acs_raw",
+    "silver_table": "replace_with_catalog.schema.census_acs_metric_geography",
+    "gold_table": "replace_with_catalog.schema.trade_area_demographics",
+    "metric_view": {
+      "create": false,
+      "approval_required": true
+    },
+    "uc_comments_required": true
+  },
+  "privacy": {
+    "classification": "internal",
+    "min_group_size_policy": "decision_required",
+    "suppression_rule": "suppress_or_flag_when_cv_exceeds_threshold"
+  },
+  "approvals": {
+    "workspace_writes_approved": false,
+    "approval_owner": ""
+  }
+}

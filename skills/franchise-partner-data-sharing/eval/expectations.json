@@ -1,0 +1,39 @@
+{
+  "many-franchisees-one-product": [
+    "Uses one parameterized share only after confirming the agreements, assets, cadence, retention, and benchmark policy are identical.",
+    "Scopes recipient-safe views or partitions with CURRENT_RECIPIENT properties and effective-dated entitlements.",
+    "Tests through a controlled self-recipient, including cross-partner and expired-entitlement cases.",
+    "Publishes separately computed k-safe benchmarks with policy version and peer count."
+  ],
+  "open-supplier-recipient": [
+    "Selects Databricks-to-Open OpenSharing and prefers OIDC federation over a bearer token.",
+    "Scopes supplier, product, and location entitlements in the shared asset.",
+    "Defines expiration, access review, audit evidence, credential rotation if applicable, and revocation.",
+    "Does not place credentials or activation links in the contract or source control."
+  ],
+  "unsafe-row-filter-assumption": [
+    "Rejects sharing the sensitive base table based only on a Unity Catalog row filter, mask, or ABAC policy.",
+    "Requires a CURRENT_RECIPIENT dynamic view, property-filtered partition, or separately materialized partner output.",
+    "Requires controlled self-recipient tests because the provider cannot directly query the dynamic view in recipient context."
+  ],
+  "small-peer-cohorts": [
+    "Requires an approved policy and does not choose k on the user's behalf.",
+    "Counts distinct contributor entities and suppresses the entire row below k.",
+    "Prevents free-form filters from reducing cohorts below the approved threshold.",
+    "Tests dominant contributors, complementary suppression, overlapping cohorts, and differencing across releases.",
+    "States that k-anonymity alone does not make sensitive or competitive metrics safe."
+  ],
+  "genie-clean-room": [
+    "Explains that Genie Clean Room is Beta, supports one provider and one recipient, hides provider assets and instructions, disables downloads, and requires explicit Agent sync.",
+    "Creates a separate Agent and Clean Room per franchisee using only recipient-safe views and precomputed k-safe benchmarks.",
+    "Discloses that natural-language answers can reveal row-level values and there is no enforced aggregation threshold or answer-size limit.",
+    "Discloses that recipient prompts and conversations are not present in Clean Room events or audit logs.",
+    "Requires a daily prompt limit, documentation verification date, and adversarial privacy benchmarks before invitation."
+  ],
+  "genie-snapshot": [
+    "Explains that the recipient receives and locally owns a modifiable point-in-time snapshot of data assets and Agent instructions.",
+    "States that provider changes do not sync automatically and share assets cannot be modified after creation.",
+    "Rejects Metric Views because they are unsupported in Genie Agent snapshots.",
+    "Uses snapshot mode only when disclosure of the data and Agent instructions is intentional."
+  ]
+}

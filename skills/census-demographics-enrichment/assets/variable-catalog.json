@@ -1,0 +1,1629 @@
+{
+  "catalog_version": "0.1.0",
+  "catalog_status": "curated_draft",
+  "reference_vintage": {
+    "dataset": "acs/acs5",
+    "year": 2024,
+    "api_base": "https://api.census.gov/data/2024/acs/acs5",
+    "metadata_checked_on": "2026-12-04",
+    "latest_5year_vintage_observed": 2024,
+    "note": "The 2025 ACS 5-year variables endpoint returned 404 at check time. Re-check the latest vintage before each refresh."
+  },
+  "label_changes_observed": [
+    {
+      "variable_id": "B08301_016E",
+      "from_vintage": 2023,
+      "to_vintage": 2024,
+      "label_2023": "Taxicab",
+      "label_2024": "Taxi or ride-hailing services",
+      "effect": "Same ID, different concept scope. Do not chain series across this change without review."
+    },
+    {
+      "variable_id": "B19301_001E",
+      "from_vintage": 2023,
+      "to_vintage": 2024,
+      "label_2023": "... in 2023 inflation-adjusted dollars",
+      "label_2024": "... in 2024 inflation-adjusted dollars",
+      "effect": "Dollar basis changes by vintage. Deflate before comparing."
+    },
+    {
+      "variable_id": "B19013_001E",
+      "label_2024": "Median household income in the past 12 months (in 2024 inflation-adjusted dollars)",
+      "effect": "Dollar basis changes by vintage."
+    }
+  ],
+  "sentinel_values": [
+    {
+      "value": -666666666,
+      "annotation": "-",
+      "field": "estimate and margin of error",
+      "meaning": "The estimate could not be computed because there were an insufficient number of sample observations.",
+      "treatment": "set_estimate_null_and_moe_null",
+      "source": "https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html"
+    },
+    {
+      "value": -999999999,
+      "annotation": "N",
+      "field": "estimate and margin of error",
+      "meaning": "The estimate or margin of error cannot be displayed because there were an insufficient number of sample cases in the selected geographic area.",
+      "treatment": "set_estimate_null_and_moe_null",
+      "source": "same as above"
+    },
+    {
+      "value": -888888888,
+      "annotation": "(X)",
+      "field": "estimate and margin of error",
+      "meaning": "The estimate or margin of error is not applicable or not available.",
+      "treatment": "set_estimate_null_and_moe_null",
+      "source": "https://www.census.gov/data/developers/data-sets/acs-1year.html"
+    },
+    {
+      "value": -222222222,
+      "annotation": "**",
+      "field": "margin of error",
+      "meaning": "The margin of error could not be computed because there were an insufficient number of sample observations.",
+      "treatment": "keep_estimate_set_moe_null_and_reliability_unknown",
+      "source": "same as -666666666 notes page"
+    },
+    {
+      "value": -333333333,
+      "annotation": "***",
+      "field": "margin of error",
+      "meaning": "The margin of error could not be computed because the median falls in the lowest or highest interval of an open-ended distribution.",
+      "treatment": "keep_estimate_set_moe_null_and_flag_open_ended_median",
+      "source": "same as -666666666 notes page"
+    },
+    {
+      "value": -555555555,
+      "annotation": "*****",
+      "field": "margin of error",
+      "meaning": "A margin of error is not appropriate because the estimate is controlled to an independent population or housing estimate, so the margin of error may be treated as zero.",
+      "treatment": "keep_estimate_set_moe_zero_and_flag_controlled",
+      "source": "same as -666666666 notes page"
+    }
+  ],
+  "sentinel_notes": [
+    "Median estimates can also return the text 'Varies' with annotation 'median-' (lowest open-ended interval) or 'median+' (highest). Treat as non-numeric and flag.",
+    "The notes page that lists these values is the ACS 1-year page. It does not say whether the same codes apply to ACS 5-year data. Confirm against live 5-year responses before relying on the table."
+  ],
+  "reliability_policy": {
+    "cv_formula": "CV = (SE / estimate) * 100, where SE = MOE / 1.645 (90 percent confidence)",
+    "cv_high_max_percent": 12,
+    "cv_medium_max_percent": 40,
+    "status": "parameter_unverified",
+    "note": "The 12 and 40 percent cut-offs are a common convention, not a Census-published threshold verified in this build. The owner must approve them before a dashboard labels any result reliable."
+  },
+  "decision_required": [
+    "Approve the CV cut-offs used for reliability flags.",
+    "Confirm the latest published ACS 5-year vintage at each refresh.",
+    "Confirm that the 5-year sentinel table matches the 1-year notes page for the vintage in use."
+  ],
+  "metrics": [
+    {
+      "metric_id": "total_population",
+      "label": "Total population",
+      "dataset": "acs5",
+      "table_id": "B01003",
+      "description": "Estimated total population of the area.",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "B01003_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_population",
+        "store_similarity"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B01003_001E": "Total"
+      },
+      "universe": "Total population",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "households",
+      "label": "Households",
+      "dataset": "acs5",
+      "table_id": "B11001",
+      "description": "Estimated number of households.",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "B11001_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_households"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B11001_001E": "Total:"
+      },
+      "universe": "Households",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "occupied_housing_units",
+      "label": "Occupied housing units",
+      "dataset": "acs5",
+      "table_id": "B25003",
+      "description": "Estimated occupied housing units (tenure total).",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "B25003_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_households"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B25003_001E": "Total:"
+      },
+      "universe": "Occupied housing units",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "total_housing_units",
+      "label": "Total housing units",
+      "dataset": "acs5",
+      "table_id": "B25002",
+      "description": "Estimated housing units including vacant units.",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "B25002_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_housing"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B25002_001E": "Total:"
+      },
+      "universe": "Housing units",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "vacant_housing_share",
+      "label": "Vacant housing unit share",
+      "dataset": "acs5",
+      "table_id": "B25002",
+      "description": "Vacant housing units as a share of all housing units.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B25002_003E"
+      ],
+      "denominator": [
+        "B25002_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "site_selection_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B25002_003E": "Total:!!Vacant",
+        "B25002_001E": "Total:"
+      },
+      "universe": "Housing units",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "population_under_18",
+      "label": "Population under 18",
+      "dataset": "acs5",
+      "table_id": "B01001",
+      "description": "Sum of sex-by-age cells for ages under 18.",
+      "kind": "count",
+      "method": "sum",
+      "variables": [
+        "B01001_003E",
+        "B01001_004E",
+        "B01001_005E",
+        "B01001_006E",
+        "B01001_027E",
+        "B01001_028E",
+        "B01001_029E",
+        "B01001_030E"
+      ],
+      "moe_method": "root_sum_squares",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "family_demographics"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B01001_003E": "Total:!!Male:!!Under 5 years",
+        "B01001_004E": "Total:!!Male:!!5 to 9 years",
+        "B01001_005E": "Total:!!Male:!!10 to 14 years",
+        "B01001_006E": "Total:!!Male:!!15 to 17 years",
+        "B01001_027E": "Total:!!Female:!!Under 5 years",
+        "B01001_028E": "Total:!!Female:!!5 to 9 years",
+        "B01001_029E": "Total:!!Female:!!10 to 14 years",
+        "B01001_030E": "Total:!!Female:!!15 to 17 years"
+      },
+      "universe": "Total population",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "population_18_34",
+      "label": "Population 18 to 34",
+      "dataset": "acs5",
+      "table_id": "B01001",
+      "description": "Sum of sex-by-age cells for ages 18 to 34.",
+      "kind": "count",
+      "method": "sum",
+      "variables": [
+        "B01001_007E",
+        "B01001_008E",
+        "B01001_009E",
+        "B01001_010E",
+        "B01001_011E",
+        "B01001_012E",
+        "B01001_031E",
+        "B01001_032E",
+        "B01001_033E",
+        "B01001_034E",
+        "B01001_035E",
+        "B01001_036E"
+      ],
+      "moe_method": "root_sum_squares",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "age_mix"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B01001_007E": "Total:!!Male:!!18 and 19 years",
+        "B01001_008E": "Total:!!Male:!!20 years",
+        "B01001_009E": "Total:!!Male:!!21 years",
+        "B01001_010E": "Total:!!Male:!!22 to 24 years",
+        "B01001_011E": "Total:!!Male:!!25 to 29 years",
+        "B01001_012E": "Total:!!Male:!!30 to 34 years",
+        "B01001_031E": "Total:!!Female:!!18 and 19 years",
+        "B01001_032E": "Total:!!Female:!!20 years",
+        "B01001_033E": "Total:!!Female:!!21 years",
+        "B01001_034E": "Total:!!Female:!!22 to 24 years",
+        "B01001_035E": "Total:!!Female:!!25 to 29 years",
+        "B01001_036E": "Total:!!Female:!!30 to 34 years"
+      },
+      "universe": "Total population",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "population_35_54",
+      "label": "Population 35 to 54",
+      "dataset": "acs5",
+      "table_id": "B01001",
+      "description": "Sum of sex-by-age cells for ages 35 to 54.",
+      "kind": "count",
+      "method": "sum",
+      "variables": [
+        "B01001_013E",
+        "B01001_014E",
+        "B01001_015E",
+        "B01001_016E",
+        "B01001_037E",
+        "B01001_038E",
+        "B01001_039E",
+        "B01001_040E"
+      ],
+      "moe_method": "root_sum_squares",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "age_mix"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B01001_013E": "Total:!!Male:!!35 to 39 years",
+        "B01001_014E": "Total:!!Male:!!40 to 44 years",
+        "B01001_015E": "Total:!!Male:!!45 to 49 years",
+        "B01001_016E": "Total:!!Male:!!50 to 54 years",
+        "B01001_037E": "Total:!!Female:!!35 to 39 years",
+        "B01001_038E": "Total:!!Female:!!40 to 44 years",
+        "B01001_039E": "Total:!!Female:!!45 to 49 years",
+        "B01001_040E": "Total:!!Female:!!50 to 54 years"
+      },
+      "universe": "Total population",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "population_55_64",
+      "label": "Population 55 to 64",
+      "dataset": "acs5",
+      "table_id": "B01001",
+      "description": "Sum of sex-by-age cells for ages 55 to 64.",
+      "kind": "count",
+      "method": "sum",
+      "variables": [
+        "B01001_017E",
+        "B01001_018E",
+        "B01001_019E",
+        "B01001_041E",
+        "B01001_042E",
+        "B01001_043E"
+      ],
+      "moe_method": "root_sum_squares",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "age_mix"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B01001_017E": "Total:!!Male:!!55 to 59 years",
+        "B01001_018E": "Total:!!Male:!!60 and 61 years",
+        "B01001_019E": "Total:!!Male:!!62 to 64 years",
+        "B01001_041E": "Total:!!Female:!!55 to 59 years",
+        "B01001_042E": "Total:!!Female:!!60 and 61 years",
+        "B01001_043E": "Total:!!Female:!!62 to 64 years"
+      },
+      "universe": "Total population",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "population_65_plus",
+      "label": "Population 65 and over",
+      "dataset": "acs5",
+      "table_id": "B01001",
+      "description": "Sum of sex-by-age cells for ages 65 and over.",
+      "kind": "count",
+      "method": "sum",
+      "variables": [
+        "B01001_020E",
+        "B01001_021E",
+        "B01001_022E",
+        "B01001_023E",
+        "B01001_024E",
+        "B01001_025E",
+        "B01001_044E",
+        "B01001_045E",
+        "B01001_046E",
+        "B01001_047E",
+        "B01001_048E",
+        "B01001_049E"
+      ],
+      "moe_method": "root_sum_squares",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "age_mix"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B01001_020E": "Total:!!Male:!!65 and 66 years",
+        "B01001_021E": "Total:!!Male:!!67 to 69 years",
+        "B01001_022E": "Total:!!Male:!!70 to 74 years",
+        "B01001_023E": "Total:!!Male:!!75 to 79 years",
+        "B01001_024E": "Total:!!Male:!!80 to 84 years",
+        "B01001_025E": "Total:!!Male:!!85 years and over",
+        "B01001_044E": "Total:!!Female:!!65 and 66 years",
+        "B01001_045E": "Total:!!Female:!!67 to 69 years",
+        "B01001_046E": "Total:!!Female:!!70 to 74 years",
+        "B01001_047E": "Total:!!Female:!!75 to 79 years",
+        "B01001_048E": "Total:!!Female:!!80 to 84 years",
+        "B01001_049E": "Total:!!Female:!!85 years and over"
+      },
+      "universe": "Total population",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "median_age",
+      "label": "Median age",
+      "dataset": "acs5",
+      "table_id": "B01002",
+      "description": "Median age of the total population.",
+      "kind": "median",
+      "method": "direct",
+      "variables": [
+        "B01002_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "not_additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": true,
+      "dollar_basis": null,
+      "use_cases": [
+        "age_mix"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B01002_001E": "Median age --!!Total:"
+      },
+      "universe": "Total population",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "median_household_income",
+      "label": "Median household income",
+      "dataset": "acs5",
+      "table_id": "B19013",
+      "description": "Median household income in the past 12 months, in inflation-adjusted dollars of the vintage year.",
+      "kind": "median",
+      "method": "direct",
+      "variables": [
+        "B19013_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "not_additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": true,
+      "dollar_basis": "vintage_year_dollars",
+      "use_cases": [
+        "trade_area_income",
+        "store_similarity",
+        "franchise_benchmark"
+      ],
+      "vintage_notes": [
+        "Label year changes with vintage (2024 label reads 2024 inflation-adjusted dollars). Do not compare across vintages without deflating."
+      ],
+      "variable_labels_2024": {
+        "B19013_001E": "Median household income in the past 12 months (in 2024 inflation-adjusted dollars)"
+      },
+      "universe": "Households",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "per_capita_income",
+      "label": "Per capita income",
+      "dataset": "acs5",
+      "table_id": "B19301",
+      "description": "Per capita income in the past 12 months, in inflation-adjusted dollars of the vintage year.",
+      "kind": "mean",
+      "method": "direct",
+      "variables": [
+        "B19301_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "not_additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": true,
+      "dollar_basis": "vintage_year_dollars",
+      "use_cases": [
+        "trade_area_income"
+      ],
+      "vintage_notes": [
+        "2023 label read 2023 inflation-adjusted dollars; the year in the label changes by vintage."
+      ],
+      "variable_labels_2024": {
+        "B19301_001E": "Per capita income in the past 12 months (in 2024 inflation-adjusted dollars)"
+      },
+      "universe": "Total population",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "households_under_25k_share",
+      "label": "Households under $25,000 income share",
+      "dataset": "acs5",
+      "table_id": "B19001",
+      "description": "Households with income under $25,000 as a share of all households.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B19001_002E",
+        "B19001_003E",
+        "B19001_004E",
+        "B19001_005E"
+      ],
+      "denominator": [
+        "B19001_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": "vintage_year_dollars",
+      "use_cases": [
+        "trade_area_income"
+      ],
+      "vintage_notes": [
+        "Bin boundaries are nominal dollars; compare shares, not bin counts, across vintages."
+      ],
+      "variable_labels_2024": {
+        "B19001_002E": "Total:!!Less than $10,000",
+        "B19001_003E": "Total:!!$10,000 to $14,999",
+        "B19001_004E": "Total:!!$15,000 to $19,999",
+        "B19001_005E": "Total:!!$20,000 to $24,999",
+        "B19001_001E": "Total:"
+      },
+      "universe": "Households",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "households_75k_plus_share",
+      "label": "Households $75,000 and over income share",
+      "dataset": "acs5",
+      "table_id": "B19001",
+      "description": "Households with income of $75,000 or more as a share of all households.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B19001_013E",
+        "B19001_014E",
+        "B19001_015E",
+        "B19001_016E",
+        "B19001_017E"
+      ],
+      "denominator": [
+        "B19001_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": "vintage_year_dollars",
+      "use_cases": [
+        "trade_area_income",
+        "franchise_benchmark"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B19001_013E": "Total:!!$75,000 to $99,999",
+        "B19001_014E": "Total:!!$100,000 to $124,999",
+        "B19001_015E": "Total:!!$125,000 to $149,999",
+        "B19001_016E": "Total:!!$150,000 to $199,999",
+        "B19001_017E": "Total:!!$200,000 or more",
+        "B19001_001E": "Total:"
+      },
+      "universe": "Households",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "population_below_poverty_share",
+      "label": "Population below poverty level share",
+      "dataset": "acs5",
+      "table_id": "B17001",
+      "description": "Population below the poverty level as a share of the population for whom poverty status is determined.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B17001_002E"
+      ],
+      "denominator": [
+        "B17001_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_income"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B17001_002E": "Total:!!Income in the past 12 months below poverty level:",
+        "B17001_001E": "Total:"
+      },
+      "universe": "Population for whom poverty status is determined",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "gini_index",
+      "label": "Gini index of income inequality",
+      "dataset": "acs5",
+      "table_id": "B19083",
+      "description": "Gini index of household income inequality (0 to 1).",
+      "kind": "index",
+      "method": "direct",
+      "variables": [
+        "B19083_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "not_additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": true,
+      "dollar_basis": null,
+      "use_cases": [
+        "context_only"
+      ],
+      "vintage_notes": [
+        "Use as context; not decision-grade at block-group level."
+      ],
+      "variable_labels_2024": {
+        "B19083_001E": "Gini Index"
+      },
+      "universe": "Households",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "workers_16_plus",
+      "label": "Workers 16 years and over",
+      "dataset": "acs5",
+      "table_id": "B08301",
+      "description": "Workers living in the area, by means of transportation to work (residence-based).",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "B08301_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "daytime_population_proxy",
+        "workforce_context"
+      ],
+      "vintage_notes": [
+        "Residence-based: workers who live in the area, not workers employed there. Use the workplace-based source for daytime population."
+      ],
+      "variable_labels_2024": {
+        "B08301_001E": "Total:"
+      },
+      "universe": "Workers 16 years and over",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "commute_drove_alone_share",
+      "label": "Drove alone to work share",
+      "dataset": "acs5",
+      "table_id": "B08301",
+      "description": "Workers who drove alone as a share of workers 16 and over.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B08301_003E"
+      ],
+      "denominator": [
+        "B08301_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_mobility"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B08301_003E": "Total:!!Car, truck, or van:!!Drove alone",
+        "B08301_001E": "Total:"
+      },
+      "universe": "Workers 16 years and over",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "commute_public_transit_share",
+      "label": "Public transportation to work share",
+      "dataset": "acs5",
+      "table_id": "B08301",
+      "description": "Workers who commute by public transportation as a share of workers 16 and over.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B08301_010E"
+      ],
+      "denominator": [
+        "B08301_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_mobility"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B08301_010E": "Total:!!Public transportation:",
+        "B08301_001E": "Total:"
+      },
+      "universe": "Workers 16 years and over",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "commute_walk_or_bicycle_share",
+      "label": "Walked or bicycled to work share",
+      "dataset": "acs5",
+      "table_id": "B08301",
+      "description": "Workers who walked or bicycled to work as a share of workers 16 and over.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B08301_018E",
+        "B08301_019E"
+      ],
+      "denominator": [
+        "B08301_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_mobility"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B08301_018E": "Total:!!Bicycle",
+        "B08301_019E": "Total:!!Walked",
+        "B08301_001E": "Total:"
+      },
+      "universe": "Workers 16 years and over",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "commute_worked_from_home_share",
+      "label": "Worked from home share",
+      "dataset": "acs5",
+      "table_id": "B08301",
+      "description": "Workers who worked from home as a share of workers 16 and over.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B08301_021E"
+      ],
+      "denominator": [
+        "B08301_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "daytime_population_proxy"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B08301_021E": "Total:!!Worked from home",
+        "B08301_001E": "Total:"
+      },
+      "universe": "Workers 16 years and over",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "commute_60_plus_minutes_share",
+      "label": "One-way commute 60 minutes or more share",
+      "dataset": "acs5",
+      "table_id": "B08303",
+      "description": "Commuters with one-way travel time of 60 minutes or more as a share of workers who did not work from home.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B08303_012E",
+        "B08303_013E"
+      ],
+      "denominator": [
+        "B08303_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_mobility"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B08303_012E": "Total:!!60 to 89 minutes",
+        "B08303_013E": "Total:!!90 or more minutes",
+        "B08303_001E": "Total:"
+      },
+      "universe": "Workers 16 years and over who did not work from home",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "mean_commute_minutes",
+      "label": "Mean one-way commute minutes",
+      "dataset": "acs5",
+      "table_id": "B08013",
+      "description": "Aggregate travel time to work in minutes divided by workers who did not work from home.",
+      "kind": "mean",
+      "method": "ratio",
+      "numerator": [
+        "B08013_001E"
+      ],
+      "denominator": [
+        "B08303_001E"
+      ],
+      "secondary_tables": [
+        "B08303"
+      ],
+      "moe_method": "ratio",
+      "aggregation": "not_additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": true,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_mobility"
+      ],
+      "vintage_notes": [
+        "Denominator comes from B08303 with the same universe as B08013; verify the universe for each vintage."
+      ],
+      "variable_labels_2024": {
+        "B08013_001E": "Aggregate travel time to work (in minutes):",
+        "B08303_001E": "Total:"
+      },
+      "universe": "Workers 16 years and over who did not work from home",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "households_no_vehicle_share",
+      "label": "Households with no vehicle share",
+      "dataset": "acs5",
+      "table_id": "B25044",
+      "description": "Occupied housing units with no vehicle available as a share of occupied housing units.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B25044_003E",
+        "B25044_010E"
+      ],
+      "denominator": [
+        "B25044_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "trade_area_mobility",
+        "site_selection_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B25044_003E": "Total:!!Owner occupied:!!No vehicle available",
+        "B25044_010E": "Total:!!Renter occupied:!!No vehicle available",
+        "B25044_001E": "Total:"
+      },
+      "universe": "Occupied housing units",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "owner_occupied_units",
+      "label": "Owner-occupied housing units",
+      "dataset": "acs5",
+      "table_id": "B25003",
+      "description": "Owner-occupied occupied housing units.",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "B25003_002E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "housing_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B25003_002E": "Total:!!Owner occupied"
+      },
+      "universe": "Occupied housing units",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "renter_occupied_units",
+      "label": "Renter-occupied housing units",
+      "dataset": "acs5",
+      "table_id": "B25003",
+      "description": "Renter-occupied occupied housing units.",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "B25003_003E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "housing_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B25003_003E": "Total:!!Renter occupied"
+      },
+      "universe": "Occupied housing units",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "renter_share",
+      "label": "Renter-occupied share",
+      "dataset": "acs5",
+      "table_id": "B25003",
+      "description": "Renter-occupied units as a share of occupied housing units.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B25003_003E"
+      ],
+      "denominator": [
+        "B25003_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "housing_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B25003_003E": "Total:!!Renter occupied",
+        "B25003_001E": "Total:"
+      },
+      "universe": "Occupied housing units",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "median_home_value",
+      "label": "Median home value (owner-occupied)",
+      "dataset": "acs5",
+      "table_id": "B25077",
+      "description": "Median value of owner-occupied housing units, in dollars of the vintage year.",
+      "kind": "median",
+      "method": "direct",
+      "variables": [
+        "B25077_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "not_additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": true,
+      "dollar_basis": "vintage_year_dollars",
+      "use_cases": [
+        "housing_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B25077_001E": "Median value (dollars)"
+      },
+      "universe": "Owner-occupied housing units",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "median_gross_rent",
+      "label": "Median gross rent (renter-occupied)",
+      "dataset": "acs5",
+      "table_id": "B25064",
+      "description": "Median gross rent for renter-occupied units paying cash rent, in dollars of the vintage year.",
+      "kind": "median",
+      "method": "direct",
+      "variables": [
+        "B25064_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "not_additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": true,
+      "dollar_basis": "vintage_year_dollars",
+      "use_cases": [
+        "housing_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B25064_001E": "Median gross rent"
+      },
+      "universe": "Renter-occupied housing units paying cash rent",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "average_household_size",
+      "label": "Average household size",
+      "dataset": "acs5",
+      "table_id": "B25010",
+      "description": "Average household size of occupied housing units.",
+      "kind": "mean",
+      "method": "direct",
+      "variables": [
+        "B25010_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "not_additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": true,
+      "dollar_basis": null,
+      "use_cases": [
+        "household_mix"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B25010_001E": "Average household size --!!Total:"
+      },
+      "universe": "Occupied housing units",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "population_16_plus",
+      "label": "Population 16 years and over",
+      "dataset": "acs5",
+      "table_id": "B23025",
+      "description": "Population 16 years and over (labor force universe).",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "B23025_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "workforce_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B23025_001E": "Total:"
+      },
+      "universe": "Population 16 years and over",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "civilian_labor_force",
+      "label": "Civilian labor force",
+      "dataset": "acs5",
+      "table_id": "B23025",
+      "description": "Civilian labor force, population 16 years and over.",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "B23025_003E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "workforce_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B23025_003E": "Total:!!In labor force:!!Civilian labor force:"
+      },
+      "universe": "Population 16 years and over",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "unemployment_rate",
+      "label": "Unemployment rate",
+      "dataset": "acs5",
+      "table_id": "B23025",
+      "description": "Unemployed persons as a share of the civilian labor force.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B23025_005E"
+      ],
+      "denominator": [
+        "B23025_003E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "workforce_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B23025_005E": "Total:!!In labor force:!!Civilian labor force:!!Unemployed",
+        "B23025_003E": "Total:!!In labor force:!!Civilian labor force:"
+      },
+      "universe": "Population 16 years and over",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "population_25_plus",
+      "label": "Population 25 years and over",
+      "dataset": "acs5",
+      "table_id": "B15003",
+      "description": "Population 25 years and over (educational attainment universe).",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "B15003_001E"
+      ],
+      "moe_method": "direct",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "customer_profile_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B15003_001E": "Total:"
+      },
+      "universe": "Population 25 years and over",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "bachelors_or_higher_share",
+      "label": "Bachelor's degree or higher share",
+      "dataset": "acs5",
+      "table_id": "B15003",
+      "description": "Population 25 and over with a bachelor's, master's, professional, or doctorate degree as a share of the population 25 and over.",
+      "kind": "share",
+      "method": "proportion",
+      "numerator": [
+        "B15003_022E",
+        "B15003_023E",
+        "B15003_024E",
+        "B15003_025E"
+      ],
+      "denominator": [
+        "B15003_001E"
+      ],
+      "moe_method": "proportion",
+      "aggregation": "weighted_ratio_not_recomputed",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "customer_profile_context"
+      ],
+      "vintage_notes": [],
+      "variable_labels_2024": {
+        "B15003_022E": "Total:!!Bachelor's degree",
+        "B15003_023E": "Total:!!Master's degree",
+        "B15003_024E": "Total:!!Professional school degree",
+        "B15003_025E": "Total:!!Doctorate degree",
+        "B15003_001E": "Total:"
+      },
+      "universe": "Population 25 years and over",
+      "universe_source": "ACS 2024 table shells (ACS2024_Table_Shells.xlsx), Universe row for table",
+      "verified_vintages": [
+        "2024"
+      ],
+      "variable_source": "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "universe_status": "verified_2024_table_shell"
+    },
+    {
+      "metric_id": "decennial_total_population_2020",
+      "label": "Total population (2020 Census count)",
+      "dataset": "decennial_2020_pl",
+      "table_id": "P1",
+      "description": "2020 Census redistricting count of total population. A count, not a sample estimate; no margin of error.",
+      "kind": "count",
+      "method": "direct",
+      "variables": [
+        "P1_001N"
+      ],
+      "moe_method": "none",
+      "aggregation": "additive",
+      "geographies": [
+        "zcta",
+        "tract",
+        "block_group",
+        "county"
+      ],
+      "sentinel_prone": false,
+      "dollar_basis": null,
+      "use_cases": [
+        "population_cross_check"
+      ],
+      "vintage_notes": [
+        "Decennial counts do not carry ACS margins of error. Check Census disclosure-avoidance documentation before using small-area counts in a published output."
+      ],
+      "universe": "Total population",
+      "verified_vintages": [
+        "2020"
+      ],
+      "variable_source": "https://api.census.gov/data/2020/dec/pl/variables.json",
+      "verification_note": "P1_001N present in 2020 DEC PL variables metadata (api.census.gov/data/2020/dec/pl/variables.json). Universe title not verified against a P1 table shell.",
+      "universe_status": "drafted; verify P1 table title"
+    }
+  ],
+  "verification": {
+    "variable_metadata": [
+      "https://api.census.gov/data/2024/acs/acs5/variables.json",
+      "https://api.census.gov/data/2020/dec/pl/variables.json"
+    ],
+    "table_shells": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS2024_Table_Shells.xlsx",
+    "sentinel_source": "https://www.census.gov/data/developers/data-sets/acs-1year/notes-on-acs-estimate-and-annotation-values.html",
+    "moe_guidance": "https://www.census.gov/content/dam/Census/library/publications/2020/acs/acs_general_handbook_2020_ch08.pdf",
+    "api_terms": "https://www.census.gov/data/developers/about/terms-of-service.html"
+  }
+}

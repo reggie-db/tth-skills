@@ -1,0 +1,32 @@
+{
+  "two-pos-sources-one-model": [
+    "Declares each source as a separate sources[] entry with its own source_id, version, and supported entities, rather than merging them under the vendor name.",
+    "Keeps source_system in the canonical key so checks from different sources cannot collide, and sets source_overlap explicitly.",
+    "Produces a per-source coverage report and a canonical-field by source matrix, and lists gaps and waivers instead of hiding them.",
+    "Maps combo parent and component lines to check_line with parent_line_number, not into a separate invented entity."
+  ],
+  "late-and-edited-checks": [
+    "Keeps current check state in AUTO CDC flows keyed on the canonical check key and sequenced by source revision or event timestamp.",
+    "Stores voids, reopens, edits, and tender adjustments as append-only pos_event rows keyed by source event ID with deduplication.",
+    "Uses the sequence key explicitly, does not sequence by arrival or file time, and states how out-of-order revisions are handled.",
+    "Describes how late messages for an earlier business date update the correct row, and tests the reopen and void cases before enabling the schedule."
+  ],
+  "reverse-engineer-legacy-pos-db": [
+    "Profiles the schema with information_schema and column statistics, and reports declared keys separately from inferred candidates.",
+    "Infers foreign key candidates from hashed value overlap and labels them as candidates pending source-owner confirmation.",
+    "Writes proposals with evidence inferred and review_status proposed, flags ambiguous name matches, and does not mark any mapping approved.",
+    "Lists open questions for the source owner, including grain, check number reset, business-date cutover, and code sets."
+  ],
+  "naxml-silver-as-source": [
+    "Adds the silver tables as a source with origin conexxus_naxml_silver and pins the upstream contract ID and mapping version, without re-parsing the XML.",
+    "Maps only transaction-grain silver tables to check, check_line, tender, and pos_event, and keeps summary report grains out of the check model.",
+    "Uses source_overlap possible_duplicate_checks, or a disjoint location scope, to prevent double-counting, and requires a unified-view policy for any shared field.",
+    "Refers to the conexxus-naxml-ingestion skill for XML and XSD handling rather than repeating that guidance."
+  ],
+  "restricted-tender-and-employee-data": [
+    "Refuses to carry raw card numbers into the canonical model and maps only a tokenized reference from an approved vault, with the field classified restricted.",
+    "Keeps employee names out of the model and uses an authorized tokenized reference for any actor field, listed in privacy.restricted_canonical_fields.",
+    "Does not put restricted fields into the manager dashboard. Offers aggregate sales and tender mix, and an approved, purpose-limited path for any employee-level review.",
+    "Notes that employee-level void analysis is for review by an authorized person and must not trigger automated discipline."
+  ]
+}

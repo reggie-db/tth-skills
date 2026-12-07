@@ -1,0 +1,69 @@
+{
+  "schema_version": "0.1.0",
+  "note": "Synthetic illustration. Scores are draft interview-based judgments, not findings about any organization.",
+  "candidates": [
+    {
+      "id": "source_ingestion_foundation",
+      "title": "Governed source ingestion",
+      "is_foundation": true,
+      "segment": "both",
+      "score_basis": "interview",
+      "depends_on": [],
+      "scores": {"value": 3, "data_readiness": 2, "effort": 3, "time_to_first_result": 2, "risk": 4}
+    },
+    {
+      "id": "canonical_pos_model",
+      "title": "Canonical check and line model",
+      "is_foundation": true,
+      "segment": "both",
+      "score_basis": "interview",
+      "depends_on": ["source_ingestion_foundation"],
+      "scores": {"value": 3, "data_readiness": 3, "effort": 2, "time_to_first_result": 2, "risk": 4}
+    },
+    {
+      "id": "menu_mix_margin_matrix",
+      "title": "Menu mix and margin matrix",
+      "is_foundation": false,
+      "segment": "qsr",
+      "score_basis": "evidence",
+      "depends_on": ["canonical_pos_model", "menu_item_master"],
+      "scores": {"value": 4, "data_readiness": 3, "effort": 4, "time_to_first_result": 4, "risk": 4}
+    },
+    {
+      "id": "fuel_margin_bridge",
+      "title": "Fuel cents-per-gallon margin bridge",
+      "is_foundation": false,
+      "segment": "c-store",
+      "score_basis": "mixed",
+      "depends_on": ["source_ingestion_foundation"],
+      "scores": {"value": 5, "data_readiness": 3, "effort": 4, "time_to_first_result": 4, "risk": 4}
+    },
+    {
+      "id": "voice_of_guest_themes",
+      "title": "Voice of guest themes",
+      "is_foundation": false,
+      "segment": "both",
+      "score_basis": "interview",
+      "depends_on": [],
+      "scores": {"value": 3, "data_readiness": 4, "effort": 5, "time_to_first_result": 5, "risk": 4}
+    },
+    {
+      "id": "labor_schedule_compliance",
+      "title": "Labor schedule compliance",
+      "is_foundation": false,
+      "segment": "qsr",
+      "score_basis": "interview",
+      "depends_on": ["canonical_pos_model"],
+      "scores": {"value": 5, "data_readiness": 2, "effort": 2, "time_to_first_result": 1, "risk": 2}
+    },
+    {
+      "id": "fsma_204_traceability",
+      "title": "FSMA 204 traceability records",
+      "is_foundation": false,
+      "segment": "both",
+      "score_basis": "interview",
+      "depends_on": ["source_ingestion_foundation"],
+      "scores": {"value": 4, "data_readiness": 2, "effort": 2, "time_to_first_result": 2, "risk": 2}
+    }
+  ]
+}

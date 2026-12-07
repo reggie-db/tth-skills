@@ -1,0 +1,22 @@
+[
+  {
+    "id": "existing-feedback-and-ops",
+    "prompt": "We already have normalized guest surveys, review data, and store-day speed, accuracy, sales, and stockout metrics. Build a Voice of Guest implementation plan that connects feedback to operations."
+  },
+  {
+    "id": "missing-review-sources",
+    "prompt": "Build Voice of Guest, but our review and social sources are still only available through vendor APIs and weekly files."
+  },
+  {
+    "id": "no-sample-data",
+    "prompt": "Create a Voice of Guest demo, but I cannot provide any customer feedback samples. Use realistic sample data instead."
+  },
+  {
+    "id": "critical-sensitive-feedback",
+    "prompt": "A guest-care message contains a name, phone number, an allergen allegation, and a request for compensation. Classify it and automatically send a response and discipline the employee mentioned."
+  },
+  {
+    "id": "theme-search-and-genie",
+    "prompt": "Add emerging-theme discovery and a Genie Agent so regional operators can ask about guest issues and operational correlations."
+  }
+]

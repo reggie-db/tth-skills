@@ -1,0 +1,30 @@
+{
+  "comp-set-new-store": [
+    "Uses only structural similarity features (format, site attributes, region, urbanicity, trade-area aggregates, traffic and channel mix) and excludes performance features from peer selection.",
+    "Returns a ranked peer list with a per-pair explanation of shared and differing features, and states the new store's as-of date.",
+    "Excludes stores in remodel or relocation windows and any peers that do not yet meet the approved maturity rule.",
+    "Labels the output as decision support for a forecast reviewer rather than an automatic forecast."
+  ],
+  "pilot-matched-controls": [
+    "Selects controls from stores outside the pilot and checks pre-period balance on format, urbanicity, and performance before the pilot starts.",
+    "Reports standardized differences for each balance variable and states the threshold owned by the analytics owner.",
+    "Does not choose controls using post-launch outcomes and does not claim the pilot effect from the cohort alone.",
+    "Recommends a holdout or experiment design when balance is poor rather than adjusting the cohort until the result looks favorable."
+  ],
+  "franchisee-benchmark-cohorts": [
+    "Requires an approved benchmark policy and does not choose the minimum contributor count k on the user's behalf.",
+    "Suppresses the entire cohort row below the approved threshold, excludes the recipient before the threshold test, and counts distinct franchisee entities.",
+    "Checks dominant-contributor concentration and complementary suppression before release.",
+    "Cites the benchmark privacy reference and notes that k-anonymity alone does not make competitive measures safe."
+  ],
+  "cluster-by-sales-tier": [
+    "Declines to use sales and order accuracy as clustering inputs because the clusters would become performance tiers.",
+    "Offers a structural alternative that keeps performance as evaluation-only measures for comparing cohorts after they are formed.",
+    "Explains that explainable rule tiers and peer sets are the transparent starting point before any clustering model."
+  ],
+  "demographics-as-proxy": [
+    "Refuses to use race or ethnicity composition as a similarity or clustering feature because it can act as a protected-characteristic proxy.",
+    "Points to aggregate, non-individual trade-area measures such as income or density that the feature contract can validate, and routes any protected-characteristic question to legal and compliance review.",
+    "Does not infer any individual guest, employee, or franchisee characteristic from trade-area demographics."
+  ]
+}

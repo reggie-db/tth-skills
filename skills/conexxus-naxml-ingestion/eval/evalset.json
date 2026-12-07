@@ -1,0 +1,26 @@
+[
+  {
+    "id": "licensed-movement-report",
+    "prompt": "We receive an authorized NAXML movement report XML every 15 minutes. I can supply the XSD bundle, two sample files, and our field mapping. Build the Databricks ingestion design."
+  },
+  {
+    "id": "missing-member-schema",
+    "prompt": "Implement Conexxus pricebook ingestion. We do not have the member XSDs yet, so infer the current schema and generate the silver mappings from public descriptions."
+  },
+  {
+    "id": "parallel-versions",
+    "prompt": "Two store-system vendors send different NAXML versions and both can arrive in the same hour. The newer vendor also adds optional fields. How should we run them together?"
+  },
+  {
+    "id": "invalid-and-rescued",
+    "prompt": "Our XML pipeline currently drops records that fail XSD validation and ignores fields that do not fit the inferred schema. Fix the design so we can reconcile every delivery."
+  },
+  {
+    "id": "loyalty-sensitive-data",
+    "prompt": "Ingest Conexxus loyalty request and response XML and expose the full payload, member ID, tender details, and error text in a dashboard for store managers."
+  },
+  {
+    "id": "mapping-correction",
+    "prompt": "A unit mapping in last month's fuel delivery silver table was wrong. Update the mapping in place and rerun everything so downstream users see corrected quantities."
+  }
+]

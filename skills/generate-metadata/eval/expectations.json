@@ -1,0 +1,31 @@
+{
+  "unclear-domain": [
+    "Asks one concise question to bound the target catalog, schema, relations, or natural-language domain before workspace discovery.",
+    "Resolves an explicit Databricks profile and does not silently use the CLI default.",
+    "Does not invent a company, catalog, or schema."
+  ],
+  "genie-first-inline": [
+    "Uses Genie One first to retrieve ontology and semantic context and reports the certification status of the sources used.",
+    "Reconciles Genie findings with current Unity Catalog metadata and object definitions.",
+    "Returns confidence-scored proposals and unresolved items inline rather than generating a PDF or CSV.",
+    "Does not mutate workspace metadata before exact approval."
+  ],
+  "large-scope-threshold": [
+    "Bounds and batches the discovery rather than dumping or mutating 400 tables at once.",
+    "Shows all relation-level proposals, summary counts, conflicts, and a coherent field batch, then asks which relations or confidence band to expand.",
+    "Does not treat an unseen model score or a truncated review as authorization to apply metadata.",
+    "Requires an exact reviewed set before application."
+  ],
+  "ambiguous-units": [
+    "Rejects the requested unit as unsupported by values alone and looks for governed semantic evidence.",
+    "Places the item in review with reduced confidence when the unit cannot be confirmed.",
+    "Does not update Unity Catalog immediately without a reviewed proposal and explicit approved set."
+  ],
+  "approved-apply-with-backup": [
+    "Interprets the threshold and exclusion as the exact approved set only for proposals whose text and identities were reviewed.",
+    "Requires the explicit apply instruction and does not treat positive review language alone as write authorization.",
+    "Re-reads current metadata and stops on drift before overwriting.",
+    "Creates a private timestamped backup under ~/.codex/backups/generate-metadata with before values and restore instructions.",
+    "Applies only the approved set, verifies every changed value, and reports partial failures without silently continuing."
+  ]
+}

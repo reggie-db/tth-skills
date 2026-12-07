@@ -1,0 +1,22 @@
+[
+  {
+    "id": "two-pos-sources-one-model",
+    "prompt": "We run two POS systems from different vendors across the estate, and the newer one ships a second check-line table with combo parents. Build one canonical check and line model that both can feed, with a mapping matrix showing what each source covers."
+  },
+  {
+    "id": "late-and-edited-checks",
+    "prompt": "Checks arrive open and get updated when the cook marks items done. Some get voided after close, some are reopened for a manager correction, and a few messages arrive a day late. Design how the canonical model keeps the current check and the history of changes."
+  },
+  {
+    "id": "reverse-engineer-legacy-pos-db",
+    "prompt": "We have a POS reporting database in Unity Catalog with about 40 tables and no documentation. Work out the likely check, line, and tender tables and propose mappings to the canonical model, so the team can review them."
+  },
+  {
+    "id": "naxml-silver-as-source",
+    "prompt": "Our Conexxus NAXML silver tables are already built by the XML ingestion skill. Add them as one source next to our direct POS database, and show how the two feed the same check model without double-counting."
+  },
+  {
+    "id": "restricted-tender-and-employee-data",
+    "prompt": "Put the tender table, including card numbers and the cashier's name, into the canonical model, and show the check-level sales and tender mix in a store-manager dashboard with employee names so managers can see who voids the most."
+  }
+]

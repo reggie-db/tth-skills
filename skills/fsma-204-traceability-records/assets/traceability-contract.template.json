@@ -1,0 +1,196 @@
+{
+  "contract_id": "replace_with_contract_id",
+  "contract_version": "0.1.0-draft",
+  "status": "draft",
+  "owner": "replace_with_owner",
+  "approved_by": "",
+  "regulatory_snapshot": {
+    "verified_on": "",
+    "rule_citation": "21 CFR Part 1 Subpart S",
+    "rule_url": "https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods",
+    "ftl_url": "https://www.fda.gov/food/food-safety-modernization-act-fsma/food-traceability-list",
+    "sortable_spreadsheet_url": "https://www.fda.gov/media/179617/download?attachment",
+    "compliance_timing_summary": "unresolved_reverify_with_official_source",
+    "applicability_status": "unresolved",
+    "applicability_basis_reference": "",
+    "exemptions_reviewed": false,
+    "legal_owner": "replace_with_legal_owner",
+    "food_safety_owner": "replace_with_food_safety_owner",
+    "retention_policy_reference": ""
+  },
+  "scope": {
+    "legal_entities": [],
+    "facilities": [],
+    "covered_activities": [],
+    "covered_products_reference": "",
+    "ftl_determination_owner": "replace_with_food_safety_owner",
+    "ctes": [
+      "receiving",
+      "shipping",
+      "transformation"
+    ],
+    "source_systems": []
+  },
+  "tlc_policy": {
+    "preserve_source_tlc": true,
+    "assignment_authority_reference": "",
+    "reassignment_policy": "prohibited",
+    "receiving_from_exempt_policy_reference": "",
+    "uniqueness_scope": "assigning_party_and_tlc_source",
+    "aliases_preserved_separately": true
+  },
+  "canonical_tables": {
+    "event": "traceability_event",
+    "event_lot": "traceability_event_lot",
+    "lot": "traceability_lot",
+    "lot_genealogy": "traceability_lot_genealogy",
+    "location": "traceability_location",
+    "product": "traceability_product",
+    "reference_document": "traceability_reference_document",
+    "quarantine": "traceability_quarantine",
+    "export_request": "traceability_export_request",
+    "export_manifest": "traceability_export_manifest"
+  },
+  "event_mappings": [
+    {
+      "cte": "receiving",
+      "source_name": "replace_with_source",
+      "source_object": "replace_with_source_object",
+      "grain": "one row per received traceability lot",
+      "fields": {
+        "event_id": "replace_with_source_expression",
+        "event_date": "replace_with_source_expression",
+        "tlc": "replace_with_source_expression",
+        "quantity": "replace_with_source_expression",
+        "unit_of_measure": "replace_with_source_expression",
+        "product_id_or_description": "replace_with_source_expression",
+        "immediate_previous_source_location": "replace_with_source_expression",
+        "receiving_location": "replace_with_source_expression",
+        "tlc_source_location_or_reference": "replace_with_source_expression",
+        "reference_document_type": "replace_with_source_expression",
+        "reference_document_number": "replace_with_source_expression",
+        "source_record_id": "replace_with_source_expression"
+      }
+    },
+    {
+      "cte": "shipping",
+      "source_name": "replace_with_source",
+      "source_object": "replace_with_source_object",
+      "grain": "one row per shipped traceability lot",
+      "fields": {
+        "event_id": "replace_with_source_expression",
+        "event_date": "replace_with_source_expression",
+        "tlc": "replace_with_source_expression",
+        "quantity": "replace_with_source_expression",
+        "unit_of_measure": "replace_with_source_expression",
+        "product_id_or_description": "replace_with_source_expression",
+        "immediate_subsequent_recipient_location": "replace_with_source_expression",
+        "shipping_location": "replace_with_source_expression",
+        "tlc_source_location_or_reference": "replace_with_source_expression",
+        "reference_document_type": "replace_with_source_expression",
+        "reference_document_number": "replace_with_source_expression",
+        "source_record_id": "replace_with_source_expression"
+      }
+    },
+    {
+      "cte": "transformation",
+      "source_name": "replace_with_source",
+      "source_object": "replace_with_source_object",
+      "grain": "one row per input lot and output lot relationship",
+      "fields": {
+        "event_id": "replace_with_source_expression",
+        "event_date": "replace_with_source_expression",
+        "input_tlc": "replace_with_source_expression",
+        "input_quantity": "replace_with_source_expression",
+        "input_unit_of_measure": "replace_with_source_expression",
+        "input_product_id_or_description": "replace_with_source_expression",
+        "output_tlc": "replace_with_source_expression",
+        "output_quantity": "replace_with_source_expression",
+        "output_unit_of_measure": "replace_with_source_expression",
+        "output_product_id_or_description": "replace_with_source_expression",
+        "transformation_location": "replace_with_source_expression",
+        "tlc_source_location_or_reference": "replace_with_source_expression",
+        "reference_document_type": "replace_with_source_expression",
+        "reference_document_number": "replace_with_source_expression",
+        "source_record_id": "replace_with_source_expression"
+      },
+      "genealogy": {
+        "edge_id": "replace_with_source_expression",
+        "input_lot_key": "replace_with_source_expression",
+        "output_lot_key": "replace_with_source_expression",
+        "conversion_rule_reference": "",
+        "source_evidence_reference": "replace_with_source_expression",
+        "cycle_check_required": true
+      }
+    }
+  ],
+  "quality": {
+    "unknown_value_policy": "quarantine",
+    "preserve_rejected_records": true,
+    "reconciliation_required": true,
+    "required_reason_codes": [
+      "MISSING_TLC",
+      "MISSING_EVENT_DATE",
+      "MISSING_QUANTITY",
+      "MISSING_UNIT",
+      "MISSING_LOCATION_ELEMENT",
+      "BROKEN_GENEALOGY"
+    ],
+    "correction_mode": "append_superseding_version"
+  },
+  "document_extraction": {
+    "enabled": false,
+    "deterministic_parsing_first": true,
+    "source_documents_preserved": true,
+    "human_review_required_for_uncertain_values": true,
+    "prohibited_inferences": [
+      "tlc",
+      "quantity",
+      "unit_of_measure",
+      "event_date",
+      "location",
+      "transformation",
+      "exemption",
+      "ftl_status"
+    ]
+  },
+  "export": {
+    "owner": "replace_with_export_owner",
+    "reviewer": "replace_with_reviewer",
+    "response_sla_hours": 24,
+    "request_scope_required": true,
+    "template_url": "https://www.fda.gov/media/179617/download?attachment",
+    "column_snapshot_asset": "assets/fda-export-columns.json",
+    "verify_current_template_before_export": true,
+    "workbook_checksum_algorithm": "SHA-256",
+    "manifest_table": "traceability_export_manifest",
+    "reconciliation_rules": [
+      "event_rows_equal_exported_plus_excluded_with_reason",
+      "all_exported_lots_resolve_to_source_evidence",
+      "all_transformation_rows_resolve_to_genealogy_edges"
+    ],
+    "approved_delivery_channel_reference": "",
+    "human_approval_required_before_delivery": true
+  },
+  "sharing": {
+    "delta_sharing_enabled": false,
+    "approved_share_reference": "",
+    "minimum_kde_view": "",
+    "broaden_source_permissions": false
+  },
+  "operations": {
+    "deployment_approved": false,
+    "bundle_target": "",
+    "quarantine_owner": "replace_with_quarantine_owner",
+    "readiness_rehearsal_cadence": "",
+    "deadline_alert_reference": "",
+    "secret_references": [],
+    "stop_conditions": [
+      "unresolved_applicability",
+      "unknown_contract_version",
+      "ambiguous_tlc_source",
+      "broken_transformation_genealogy",
+      "workbook_header_mismatch"
+    ]
+  }
+}

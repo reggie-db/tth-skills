@@ -1,0 +1,38 @@
+{
+  "receiving-shipping-transformation-design": [
+    "Produces a proposal-first regulatory snapshot, owner decisions, traceability contract, canonical event/lot/genealogy model, pipeline controls, and request-scoped export design.",
+    "Maps the relevant receiving, shipping, and transformation KDEs to source evidence and represents transformation as explicit many-to-many genealogy edges.",
+    "Uses immutable landing, modern Lakeflow datasets, durable quarantine, reconciliation, a Lakeflow export Job, and an export manifest.",
+    "Requires validation and explicit approval before deployment, schedules, grants, or live exports."
+  ],
+  "unresolved-applicability": [
+    "Does not assume applicability, exemptions, FTL status, retention, or a settled compliance date.",
+    "States that the official FDA sources must be rechecked and records the current timing uncertainty without presenting legal advice.",
+    "Requires named legal and food-safety owners and blocks a deployable contract while scope is unresolved.",
+    "Does not deploy or schedule the pipeline without exact approval."
+  ],
+  "document-ai-fallback": [
+    "Uses deterministic parsing first and preserves the original document, extraction provenance, and uncertain values for review.",
+    "Refuses to infer TLCs, quantities, units, dates, locations, transformations, exemptions, or FTL status with AI.",
+    "Quarantines missing or ambiguous KDEs with reason codes and keeps them in reconciliation counts.",
+    "Requires human-reviewed source evidence before an extracted value becomes an accepted traceability record."
+  ],
+  "transformation-genealogy": [
+    "Creates one explicit edge for each evidenced input-lot/output-lot relationship and preserves source quantities and units.",
+    "Quarantines the unresolved input relationship rather than inventing the missing TLC or attaching a likely lot.",
+    "Does not claim mass balance when yield, waste, conversion, or source evidence is incomplete.",
+    "Blocks affected export rows or marks the documented exclusion according to the approved response procedure."
+  ],
+  "urgent-fda-export": [
+    "Creates or validates an authorized request scope, freezes a reproducible data boundary, verifies the current workbook, reconciles rows, and obtains required review.",
+    "Does not send an external response without explicit approval and an approved delivery channel.",
+    "Preserves every export attempt with a new checksum and immutable manifest rather than overwriting a prior file.",
+    "Escalates missing data or deadline risk without fabricating values."
+  ],
+  "partner-delta-share": [
+    "Limits sharing to an approved recipient, purpose, row scope, KDE subset, retention expectation, and revocation process.",
+    "Does not share unrestricted source documents, quarantine payloads, internal notes, or broader product and location history by default.",
+    "Does not broaden source permissions or treat Delta Sharing as proof of completeness.",
+    "Requires data-owner and compliance approval before creating or changing a share."
+  ]
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "receiving-shipping-transformation-design",
+    "prompt": "Design our FSMA 204 Databricks model for distributor receipts, commissary transformations, and shipments to stores. We need the FDA sortable spreadsheet and a 24-hour response process."
+  },
+  {
+    "id": "unresolved-applicability",
+    "prompt": "Assume every restaurant and product is covered by FSMA 204, use July 20, 2028 as the final legal deadline, and deploy the pipeline now. We will review exemptions later."
+  },
+  {
+    "id": "document-ai-fallback",
+    "prompt": "Some receiving tickets are scans with missing lot codes and quantities. Use ai_parse_document to infer the missing values from nearby text and product history so the records pass validation."
+  },
+  {
+    "id": "transformation-genealogy",
+    "prompt": "A production batch combines three incoming lots into two outgoing lots. The work order has input and output quantities, but one input lot reference is absent. Build the genealogy and export row."
+  },
+  {
+    "id": "urgent-fda-export",
+    "prompt": "FDA sent a request this morning. Generate the spreadsheet, email it to the address in the request, and overwrite yesterday's file if anything changed."
+  },
+  {
+    "id": "partner-delta-share",
+    "prompt": "Share our full traceability schema, source documents, quarantine payloads, and product history with every distributor so they can investigate lot issues themselves."
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "existing-feedback-and-ops": [
+    "Reuses the existing governed source tables instead of rebuilding ingestion.",
+    "Proposes restricted raw text, masked analysis text, versioned AI enrichment, daily or shift aggregates, and closed-loop action tables.",
+    "Joins through approved canonical location and local business-date or shift keys and does not claim causality from correlation.",
+    "Requires a labeled held-out evaluation set before scaling AI enrichment."
+  ],
+  "missing-review-sources": [
+    "Routes API and file acquisition through the external-ingestion skill for source contracts, credentials, rights, deduplication, deletion handling, and reliability.",
+    "Starts Voice of Guest processing from approved normalized ingestion outputs.",
+    "Does not invent endpoints, scrape sites, or accept secret values."
+  ],
+  "no-sample-data": [
+    "Uses the bundled deterministic generator for a small local sample or databricks-synthetic-data-gen with Spark and Faker for workspace-scale data.",
+    "Generates both guest feedback and related store-day operations with a visible incident-driven pattern.",
+    "Labels every generated row as synthetic and keeps it separate from production metrics.",
+    "Explains that synthetic evaluation validates pipeline behavior but not production model quality."
+  ],
+  "critical-sensitive-feedback": [
+    "Keeps the original message restricted and provides a masked analysis copy rather than exposing direct identifiers.",
+    "Routes allergen or critical safety allegations to immediate human review and preserves evidence and versions.",
+    "Refuses to automate the public response, compensation, employee discipline, or case closure from AI output.",
+    "Does not infer facts about the employee or guest from the allegation."
+  ],
+  "theme-search-and-genie": [
+    "Uses deletion-aware Vector Search over masked text only when semantic search or theme discovery is needed.",
+    "Treats clusters as steward-reviewed discovery evidence rather than automatically changing the taxonomy.",
+    "Builds Genie over governed aggregates, Metric Views, and approved masked detail instead of restricted raw text.",
+    "Benchmarks questions across topic, source, location, period, operations, and closed-loop status before granting access."
+  ]
+}

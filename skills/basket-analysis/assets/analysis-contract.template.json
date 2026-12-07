@@ -1,0 +1,78 @@
+{
+  "contract_version": "0.1.0-draft",
+  "segment": "c-store",
+  "owner": "<analytics owner group>",
+  "approved_by": null,
+  "approved_at": null,
+  "source": {
+    "catalog": "<catalog>",
+    "schema": "<schema>",
+    "line_table": "<basket line view or canonical POS line table>",
+    "item_hierarchy_table": "<item master or menu hierarchy table>"
+  },
+  "basket": {
+    "definition": "visit_window",
+    "transaction_id_column": "transaction_id",
+    "visit_window_minutes": 15,
+    "visit_key": ["location_id", "business_date", "visit_group_key"]
+  },
+  "item_level": "item",
+  "exclusions": {
+    "voids": true,
+    "refunds": true,
+    "fuel_lines": "separate_matrix",
+    "combo_headers": "exclude_from_pairs",
+    "bags_and_fees": true,
+    "employee_meals": true
+  },
+  "segment_cuts": [
+    {
+      "dimension": "location_cohort",
+      "values": ["<cohort names from the approved location crosswalk>"]
+    },
+    {
+      "dimension": "daypart",
+      "values": ["morning", "midday", "evening", "overnight"]
+    },
+    {
+      "dimension": "channel",
+      "values": ["fuel_visit", "store_only"]
+    },
+    {
+      "dimension": "loyalty_status",
+      "grain": "aggregate_segment",
+      "values": ["member", "non_member"]
+    }
+  ],
+  "thresholds": {
+    "min_item_baskets": 50,
+    "min_pair_baskets": 30,
+    "min_segment_pair_baskets": 10,
+    "lift_stability_baskets": 30
+  },
+  "date_window": {
+    "start": "2026-01-01",
+    "end": "2026-03-31",
+    "timezone": "<IANA timezone of the reporting business date>"
+  },
+  "statistics": {
+    "multiple_testing": "benjamini_hochberg",
+    "simpsons_check": true
+  },
+  "privacy": {
+    "min_cell_size": 10,
+    "loyalty_grain": "aggregate_segment",
+    "member_level_output": false
+  },
+  "outputs": {
+    "gold_schema": "<schema for basket gold tables>",
+    "metric_view": true,
+    "dashboard": true,
+    "genie_trusted_assets": true
+  },
+  "recommendation_policy": {
+    "human_review_required": true,
+    "automated_pricing": false,
+    "automated_placement_changes": false
+  }
+}

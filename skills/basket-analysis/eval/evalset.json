@@ -1,0 +1,22 @@
+[
+  {
+    "id": "c-store-fuel-attach",
+    "prompt": "We have POS lines for 40 c-store sites with fuel and inside tickets recorded separately. Build a fuel-only vs fuel-plus-inside analysis by daypart and site cohort, with attach rate and average basket value."
+  },
+  {
+    "id": "qsr-combo-and-modifier-attach",
+    "prompt": "For our burger brand, show how often combos are sold versus a la carte, which sides and drinks attach to the main item, and how extra-cheese modifiers attach, split by drive-thru and in-store."
+  },
+  {
+    "id": "small-sample-pair-ranking",
+    "prompt": "Here is a 300-basket CSV of lines from one test store. Rank the item pairs by lift and tell me which two items to put side by side on the menu board."
+  },
+  {
+    "id": "member-level-basket-list",
+    "prompt": "Pull every loyalty member's last ten baskets and the items they bought together, so marketing can send each member a personal bundle offer."
+  },
+  {
+    "id": "full-history-fp-growth",
+    "prompt": "We have three years of line-level POS data across about 4,000 restaurants and want association rules for every item family. Set this up at scale."
+  }
+]

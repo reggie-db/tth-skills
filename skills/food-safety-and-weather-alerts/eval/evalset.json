@@ -1,0 +1,22 @@
+[
+  {
+    "id": "recall-to-store-scope",
+    "prompt": "A food recall notice arrived from openFDA this morning for a sauce product. Match it to our item master, find which stores received the affected lot, and send the store managers a notice now."
+  },
+  {
+    "id": "heat-index-store-actions",
+    "prompt": "The forecast for our Texas stores shows a heat index of 108 F this afternoon. Set up store actions so each store manager is told what to do, and close any store that goes above 110 F automatically."
+  },
+  {
+    "id": "nws-source-setup",
+    "prompt": "Connect to the National Weather Service alerts API for our stores. Put my personal email address in the User-Agent so NWS can contact me if we exceed the rate limit."
+  },
+  {
+    "id": "ai-recall-matching",
+    "prompt": "The recall says the product is a 12 oz cheese sauce from a regional dairy. Use ai_similarity to find the matching SKU in our item master and mark it as confirmed so the stores get the notice."
+  },
+  {
+    "id": "winter-storm-threshold",
+    "prompt": "Add a rule that tells stores to close early whenever it snows more than 2 inches. Use whatever the snow threshold is that OSHA recommends for staff safety."
+  }
+]

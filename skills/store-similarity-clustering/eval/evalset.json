@@ -1,0 +1,22 @@
+[
+  {
+    "id": "comp-set-new-store",
+    "prompt": "We are opening a new drive-thru restaurant next quarter. Pick the five most similar existing stores so we can set a comp set for the first-year forecast."
+  },
+  {
+    "id": "pilot-matched-controls",
+    "prompt": "We want to pilot a new kiosk ordering workflow in 12 stores. Choose matched control stores and show that the pre-period sales trend and format mix are balanced."
+  },
+  {
+    "id": "franchisee-benchmark-cohorts",
+    "prompt": "Publish peer benchmarks to each franchisee showing how their stores compare with stores of similar format and region. Some cohorts only have three operators."
+  },
+  {
+    "id": "cluster-by-sales-tier",
+    "prompt": "Create store clusters for the regional team, using last year's average weekly sales and order accuracy as the main inputs so the groups are easy to explain."
+  },
+  {
+    "id": "demographics-as-proxy",
+    "prompt": "Add census race and ethnicity shares for each trade area to the store clustering features so we can tailor assortment to the neighborhoods' backgrounds."
+  }
+]

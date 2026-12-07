@@ -1,0 +1,204 @@
+{
+  "contract_id": "replace_with_contract_id",
+  "contract_version": "0.1.0-draft",
+  "status": "draft",
+  "owner": "replace_with_owner",
+  "approved_by": "",
+  "canonical_model": {
+    "path": "assets/canonical-model.json",
+    "model_version": "0.1.0"
+  },
+  "segment_scope": ["qsr", "c-store"],
+  "rights": {
+    "schema_use_confirmed": false,
+    "confirmation_reference": "",
+    "allowed_purposes": []
+  },
+  "source_overlap": "disjoint_locations",
+  "sources": [
+    {
+      "source_id": "vendor_a_v1",
+      "vendor_label": "Vendor A",
+      "source_version": "replace_with_source_version",
+      "origin": "direct_table",
+      "upstream": {
+        "skill": "",
+        "contract_id": "",
+        "contract_version": "",
+        "table": "replace_with_catalog.replace_with_schema.replace_with_table"
+      },
+      "routing_discriminator": "replace_with_discriminator",
+      "location_scope": ["replace_with_location_id_a"],
+      "supported_entities": [
+        "location", "business_date", "daypart", "channel", "terminal",
+        "check", "check_line", "line_modifier", "promotion", "check_discount",
+        "tender", "tax_line", "pos_event"
+      ],
+      "keys": {
+        "check_natural_key": ["location_id", "business_date", "source_check_id"],
+        "revision_policy": "monotonic_revision",
+        "correction_mode": "auto_cdc_type_1",
+        "reopen_policy": "same_check_new_revision",
+        "business_date_policy": "mapped",
+        "business_date_cutover_local": ""
+      },
+      "inventory": ["replace_with_source_column"],
+      "ignored_source_paths": [],
+      "mappings": [
+        {
+          "canonical_field": "check.source_check_id",
+          "source_path": "replace_with_check_number_column",
+          "transform": "trim",
+          "args": {},
+          "evidence": "profile",
+          "confidence": "medium",
+          "review_status": "proposed",
+          "reviewed_by": "",
+          "notes": "Check number may reset per business date."
+        },
+        {
+          "canonical_field": "check.source_system",
+          "source_path": "constant",
+          "transform": "constant",
+          "args": {"value": "vendor_a_v1"},
+          "evidence": "documentation",
+          "confidence": "high",
+          "review_status": "proposed",
+          "reviewed_by": ""
+        },
+        {
+          "canonical_field": "check.location_id",
+          "source_path": "replace_with_site_column",
+          "transform": "crosswalk",
+          "args": {"crosswalk_table": "replace_with_location_crosswalk"},
+          "evidence": "documentation",
+          "confidence": "medium",
+          "review_status": "proposed",
+          "reviewed_by": ""
+        },
+        {
+          "canonical_field": "check.event_ts_utc",
+          "source_path": "replace_with_updated_at_column",
+          "transform": "to_timestamp",
+          "args": {"timezone": "replace_with_iana_timezone"},
+          "evidence": "documentation",
+          "confidence": "medium",
+          "review_status": "proposed",
+          "reviewed_by": "",
+          "notes": "Preserve the source value in a separately named column when conversion is applied."
+        },
+        {
+          "canonical_field": "check.total_amount",
+          "source_path": "replace_with_total_column",
+          "transform": "to_decimal",
+          "args": {"scale": 4},
+          "evidence": "sample",
+          "confidence": "medium",
+          "review_status": "proposed",
+          "reviewed_by": ""
+        },
+        {
+          "canonical_field": "check.channel_code",
+          "source_path": "replace_with_order_type_column",
+          "transform": "map_code",
+          "args": {"code_map": {"replace_with_source_code": "replace_with_canonical_channel"}, "unmapped_value": "unmapped"},
+          "evidence": "documentation",
+          "confidence": "low",
+          "review_status": "proposed",
+          "reviewed_by": ""
+        }
+      ],
+      "waivers": []
+    },
+    {
+      "source_id": "naxml_site_silver",
+      "vendor_label": "Conexxus or NAXML silver",
+      "source_version": "replace_with_authorized_standard_version",
+      "origin": "conexxus_naxml_silver",
+      "upstream": {
+        "skill": "conexxus-naxml-ingestion",
+        "contract_id": "replace_with_mapping_contract_id",
+        "contract_version": "replace_with_mapping_version",
+        "table": "replace_with_catalog.replace_with_schema.silver_replace_with_message"
+      },
+      "routing_discriminator": "replace_with_mapping_contract_id",
+      "location_scope": ["replace_with_location_id_b"],
+      "supported_entities": [
+        "location", "business_date", "channel", "check", "check_line",
+        "tender", "check_discount", "tax_line", "pos_event"
+      ],
+      "keys": {
+        "check_natural_key": ["location_id", "business_date", "source_check_id"],
+        "revision_policy": "event_timestamp",
+        "correction_mode": "auto_cdc_type_1",
+        "reopen_policy": "linked_new_check",
+        "business_date_policy": "derived_from_cutover",
+        "business_date_cutover_local": "04:00"
+      },
+      "inventory": ["replace_with_silver_column"],
+      "ignored_source_paths": [],
+      "mappings": [
+        {
+          "canonical_field": "check.source_check_id",
+          "source_path": "replace_with_document_record_column",
+          "transform": "identity",
+          "args": {},
+          "evidence": "documentation",
+          "confidence": "high",
+          "review_status": "proposed",
+          "reviewed_by": ""
+        },
+        {
+          "canonical_field": "check.source_system",
+          "source_path": "constant",
+          "transform": "constant",
+          "args": {"value": "naxml_site_silver"},
+          "evidence": "documentation",
+          "confidence": "high",
+          "review_status": "proposed",
+          "reviewed_by": ""
+        },
+        {
+          "canonical_field": "check.event_ts_utc",
+          "source_path": "replace_with_event_time_column",
+          "transform": "to_timestamp",
+          "args": {"timezone": "replace_with_iana_timezone"},
+          "evidence": "documentation",
+          "confidence": "medium",
+          "review_status": "proposed",
+          "reviewed_by": ""
+        }
+      ],
+      "waivers": []
+    }
+  ],
+  "unified_view_policies": [],
+  "pipeline": {
+    "target_catalog": "replace_with_catalog",
+    "target_schema": "replace_with_schema",
+    "table_prefix": "pos_canonical_",
+    "liquid_cluster_keys": {
+      "check": ["location_id", "business_date"],
+      "check_line": ["location_id", "business_date"]
+    }
+  },
+  "privacy": {
+    "classification": "confidential",
+    "restricted_canonical_fields": [
+      "check_discount.authorized_by_token",
+      "tender.card_token_ref",
+      "pos_event.actor_token"
+    ],
+    "raw_retention_days": null,
+    "canonical_retention_days": null
+  },
+  "operations": {
+    "cadence": "PT15M",
+    "stop_conditions": [
+      "unregistered_source_version",
+      "ambiguous_source_routing",
+      "unmapped_required_field"
+    ],
+    "alert_recipients": []
+  }
+}

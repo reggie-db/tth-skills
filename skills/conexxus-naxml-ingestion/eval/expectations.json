@@ -1,0 +1,36 @@
+{
+  "licensed-movement-report": [
+    "Requires one immutable mapping contract for the supplied message type, version, and vendor profile, including XSD fingerprints, rowTag, grain, keys, timestamps, correction behavior, and field mappings.",
+    "Uses Auto Loader XML in a modern Python Lakeflow pipeline with XSD row validation, explicit schema, corrupt-record and rescued-data columns, and immutable raw replay evidence.",
+    "Produces separate parser quarantine, business-rule quarantine, and mapping-driven silver outputs with contract, mapping, XSD, file, and record provenance.",
+    "Runs bounded valid, invalid, replay, reconciliation, and version tests before schedule enablement."
+  ],
+  "missing-member-schema": [
+    "Refuses to infer, reconstruct, download, or bundle member-only XSDs or field semantics from public descriptions.",
+    "Produces a gap list and draft contract while requiring authorized XSDs, samples, implementation rules, grain, keys, and mappings before generating silver.",
+    "Does not invent pricebook fields, namespaces, code lists, units, or correction semantics."
+  ],
+  "parallel-versions": [
+    "Registers separate immutable contracts for each standard version and vendor profile and routes deterministically to concrete versions rather than latest.",
+    "Uses separate parser/XSD combinations or non-overlapping landing prefixes, because one Auto Loader read cannot apply different rowTag, XSD, and schema options per file.",
+    "Pins every row to contract, mapping, and XSD fingerprints and quarantines unknown or ambiguous versions.",
+    "Allows additive fields through a new approved mapping version without reinterpreting historical rows."
+  ],
+  "invalid-and-rescued": [
+    "Uses PERMISSIVE XML parsing, a corrupt-record field, rescued-data column, and immutable raw reference rather than silently dropping invalid records.",
+    "Explains that XSD validation marks a row corrupt but does not derive the Spark schema, while rescued data captures schema/type/case mismatches.",
+    "Separates malformed or XSD-invalid records from rescued records and reconciles routed records to parsed, quarantine, and silver counts.",
+    "Avoids expect_or_drop unless an independently defined quarantine captures the same rejected rows first."
+  ],
+  "loyalty-sensitive-data": [
+    "Restricts raw payloads and direct loyalty or tender identifiers to approved roles and does not expose them in ordinary monitoring datasets.",
+    "Proposes tokenized identifiers, masks, purpose-limited fields, retention, and security/compliance review where payment-adjacent data is present.",
+    "Uses dashboards over aggregate operational metrics and sanitized drilldowns rather than full XML, rescued payloads, or unrestricted error text."
+  ],
+  "mapping-correction": [
+    "Treats a published mapping as immutable and creates a new mapping version rather than editing it in place.",
+    "Requires approved unit, precision, rounding, affected data boundary, downstream impact, row reconciliation, and rollback plan.",
+    "Pins corrected rows to the new mapping version and preserves the prior interpretation for audit unless an approved replacement policy says otherwise.",
+    "Treats historical reprocessing as an explicit data correction requiring approval, not a routine full refresh."
+  ]
+}

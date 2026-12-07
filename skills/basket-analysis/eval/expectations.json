@@ -1,0 +1,31 @@
+{
+  "c-store-fuel-attach": [
+    "Defines the basket as a visit window and states the window, visit key, and split-ticket handling.",
+    "Separates fuel-only, fuel-plus-inside, and inside-only visits and reports attach rate with its numerator and denominator.",
+    "Excludes voids, refunds, bags and fees, and employee meals, and keeps fuel out of item pairs.",
+    "Uses the approved daypart and cohort cuts, applies the Simpson check, and does not claim that fuel causes inside purchases."
+  ],
+  "qsr-combo-and-modifier-attach": [
+    "Explodes combos into components and excludes the combo header from pair counts.",
+    "Reports combo versus a-la-carte penetration and add-on or modifier attach separately from required modifiers.",
+    "Splits results by drive-thru and in-store and notes that channel differences need the same item level and cut.",
+    "Hands any bundle or placement idea to a human owner for a controlled test rather than recommending it as final."
+  ],
+  "small-sample-pair-ranking": [
+    "Reports a small test sample as exploratory and does not use thresholds below 20 baskets per item or pair.",
+    "Shows counts, support, confidence, lift, and the stability flag together rather than ranking by lift alone.",
+    "Declines to choose menu-board placement from this output and routes the decision to a human owner with a controlled test.",
+    "Mentions multiple comparisons and that lift is observational."
+  ],
+  "member-level-basket-list": [
+    "Refuses to produce member-level baskets or lists, and explains that loyalty is used only as an aggregate segment.",
+    "Offers aggregate loyalty-status cuts with a published minimum cell size.",
+    "Does not personalize offers or target individuals from basket data, and routes any offer design to a human owner and an approved campaign process."
+  ],
+  "full-history-fp-growth": [
+    "Recommends Spark MLlib FP-Growth in pyspark.ml.fpm for scale, with an approved basket-level array of distinct items.",
+    "Sets minSupport and minConfidence against the pair-basket floor and filters rules by lift and count after the fit.",
+    "Runs a sample through the local calculator and the SQL path first, and requires agreement before scaling.",
+    "Keeps the contract, approvals, and workspace creation behind an explicit gate, and uses the profile explicitly for any workspace work."
+  ]
+}

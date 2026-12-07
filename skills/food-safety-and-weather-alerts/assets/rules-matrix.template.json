@@ -1,0 +1,300 @@
+{
+  "matrix_id": "replace_with_matrix_id",
+  "matrix_version": "0.1.0-draft",
+  "status": "draft",
+  "owner": "replace_with_rule_owner",
+  "approved_by": "",
+  "verified_on": "2026-12-04",
+  "notes": "Bands are half-open: min_inclusive is included, max_exclusive is excluded. Integer NWS categories such as 103-124 F map to min 103 and max 125. Effective_from is inclusive and effective_to is exclusive; null means open-ended. Forecast heat index and on-site WBGT are different measures and must not be converted into each other.",
+  "rule_groups": [
+    {
+      "group_id": "heat_index_nws_categories",
+      "condition_type": "numeric_band",
+      "parameter": "heat_index",
+      "unit": "degF",
+      "contiguous": true,
+      "source_urls": [
+        "https://www.weather.gov/media/okx/20240617_heat_pm.pdf",
+        "https://www.weather.gov/safety/heat-index",
+        "https://www.osha.gov/heat-exposure/hazards"
+      ]
+    },
+    {
+      "group_id": "wbgt_onsite_meter",
+      "condition_type": "numeric_band",
+      "parameter": "wbgt",
+      "unit": "degF",
+      "contiguous": true,
+      "source_urls": [
+        "https://www.osha.gov/heat-exposure/hazards"
+      ]
+    },
+    {
+      "group_id": "nws_alert_heat",
+      "condition_type": "nws_alert_event",
+      "contiguous": false,
+      "source_urls": [
+        "https://www.weather.gov/ilm/criteria",
+        "https://api.weather.gov/openapi.json"
+      ]
+    },
+    {
+      "group_id": "nws_alert_cold_wind_flood",
+      "condition_type": "nws_alert_event",
+      "contiguous": false,
+      "source_urls": [
+        "https://api.weather.gov/openapi.json"
+      ]
+    },
+    {
+      "group_id": "air_quality_aqi",
+      "condition_type": "numeric_band",
+      "parameter": "aqi",
+      "unit": "AQI",
+      "contiguous": true,
+      "source_urls": [
+        "https://docs.airnowapi.org/webservices/"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "heat_index_caution",
+      "group_id": "heat_index_nws_categories",
+      "label": "Heat index 80 to 89 F (NWS Caution category)",
+      "status": "draft",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "min_inclusive": 80,
+      "max_exclusive": 90,
+      "severity_level": 1,
+      "store_actions": ["notify_store_manager"],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "NWS heat index categories (Caution 80-90 F); OSHA recommends water, rest, and shade as prevention.",
+      "source_urls": [
+        "https://www.weather.gov/media/okx/20240617_heat_pm.pdf",
+        "https://www.osha.gov/heat-exposure/hazards"
+      ],
+      "source_verified_on": "2026-12-04"
+    },
+    {
+      "rule_id": "heat_index_extreme_caution",
+      "group_id": "heat_index_nws_categories",
+      "label": "Heat index 90 to 102 F (NWS Extreme Caution category)",
+      "status": "draft",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "min_inclusive": 90,
+      "max_exclusive": 103,
+      "severity_level": 2,
+      "store_actions": ["notify_store_manager", "provide_water_and_rest", "increase_break_monitoring"],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "NWS heat index categories (Extreme Caution 90-103 F); OSHA water, rest, and shade guidance.",
+      "source_urls": [
+        "https://www.weather.gov/media/okx/20240617_heat_pm.pdf",
+        "https://www.osha.gov/heat-exposure/hazards"
+      ],
+      "source_verified_on": "2026-12-04"
+    },
+    {
+      "rule_id": "heat_index_danger",
+      "group_id": "heat_index_nws_categories",
+      "label": "Heat index 103 to 124 F (NWS Danger category)",
+      "status": "draft",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "min_inclusive": 103,
+      "max_exclusive": 125,
+      "severity_level": 3,
+      "store_actions": [
+        "notify_ops_manager",
+        "provide_water_and_rest",
+        "review_shade_and_cooling",
+        "increase_break_monitoring",
+        "monitor_onsite_wbgt"
+      ],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "NWS heat index categories (Danger 103-124 F); OSHA water, rest, shade, and WBGT monitoring guidance.",
+      "source_urls": [
+        "https://www.weather.gov/media/okx/20240617_heat_pm.pdf",
+        "https://www.osha.gov/heat-exposure/hazards"
+      ],
+      "source_verified_on": "2026-12-04"
+    },
+    {
+      "rule_id": "heat_index_extreme_danger",
+      "group_id": "heat_index_nws_categories",
+      "label": "Heat index 125 F or higher (NWS Extreme Danger category)",
+      "status": "draft",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "min_inclusive": 125,
+      "max_exclusive": null,
+      "severity_level": 4,
+      "store_actions": [
+        "escalate_to_safety_owner",
+        "notify_ops_manager",
+        "provide_water_and_rest",
+        "review_shade_and_cooling"
+      ],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "NWS heat index categories (Extreme Danger 125 F or higher); OSHA heat-illness first aid guidance.",
+      "source_urls": [
+        "https://www.weather.gov/media/okx/20240617_heat_pm.pdf",
+        "https://www.osha.gov/heat-exposure/hazards"
+      ],
+      "source_verified_on": "2026-12-04"
+    },
+    {
+      "rule_id": "wbgt_moderate_unacclimatized_action_limit",
+      "group_id": "wbgt_onsite_meter",
+      "label": "On-site WBGT at or above 77 F for moderate work, unacclimatized staff",
+      "status": "draft",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "min_inclusive": 77,
+      "max_exclusive": null,
+      "severity_level": 3,
+      "store_actions": [
+        "monitor_onsite_wbgt",
+        "increase_break_monitoring",
+        "provide_water_and_rest",
+        "notify_ops_manager"
+      ],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "OSHA heat hazard recognition, WBGT action limit for moderate workload, unacclimatized (25 C, 77 F), adapted from NIOSH 2016. Applies only to a measured on-site WBGT, never to a forecast heat index.",
+      "source_urls": [
+        "https://www.osha.gov/heat-exposure/hazards"
+      ],
+      "source_verified_on": "2026-12-04"
+    },
+    {
+      "rule_id": "nws_heat_advisory",
+      "group_id": "nws_alert_heat",
+      "label": "NWS Heat Advisory issued for the store's forecast zone",
+      "status": "draft",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "nws_event_names": ["Heat Advisory"],
+      "severity_level": 2,
+      "store_actions": ["notify_store_manager", "provide_water_and_rest", "increase_break_monitoring"],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "NWS local office advisory criteria vary by office; the issued alert, not a national threshold, triggers this rule.",
+      "source_urls": [
+        "https://www.weather.gov/ilm/criteria"
+      ],
+      "source_verified_on": "2026-12-04"
+    },
+    {
+      "rule_id": "nws_extreme_heat_warning",
+      "group_id": "nws_alert_heat",
+      "label": "NWS Extreme Heat Warning issued for the store's forecast zone",
+      "status": "draft",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "nws_event_names": ["Extreme Heat Warning", "Excessive Heat Warning"],
+      "severity_level": 3,
+      "store_actions": ["notify_ops_manager", "provide_water_and_rest", "review_shade_and_cooling", "monitor_onsite_wbgt"],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "NWS local office warning criteria; event names must be checked against the NWS alert catalog before approval (legacy name listed).",
+      "source_urls": [
+        "https://www.weather.gov/ilm/criteria",
+        "https://api.weather.gov/openapi.json"
+      ],
+      "source_verified_on": "2026-12-04"
+    },
+    {
+      "rule_id": "nws_wind_chill_warning",
+      "group_id": "nws_alert_cold_wind_flood",
+      "label": "NWS Wind Chill Warning for the store's forecast zone",
+      "status": "pending_source_verification",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "nws_event_names": ["Wind Chill Warning"],
+      "severity_level": 2,
+      "store_actions": ["review_winter_access_and_staffing", "notify_store_manager"],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "Event name and office criteria pending verification against the NWS alert catalog and owner-approved cold-exposure guidance. No temperature threshold is set.",
+      "source_urls": [
+        "https://api.weather.gov/openapi.json"
+      ]
+    },
+    {
+      "rule_id": "nws_winter_storm_warning",
+      "group_id": "nws_alert_cold_wind_flood",
+      "label": "NWS Winter Storm Warning for the store's forecast zone",
+      "status": "pending_source_verification",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "nws_event_names": ["Winter Storm Warning"],
+      "severity_level": 3,
+      "store_actions": ["review_winter_access_and_staffing", "notify_ops_manager"],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "Event name pending verification against the NWS alert catalog. Access and staffing decisions belong to the store and operations owner.",
+      "source_urls": [
+        "https://api.weather.gov/openapi.json"
+      ]
+    },
+    {
+      "rule_id": "nws_high_wind_warning",
+      "group_id": "nws_alert_cold_wind_flood",
+      "label": "NWS High Wind Warning for the store's forecast zone",
+      "status": "pending_source_verification",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "nws_event_names": ["High Wind Warning"],
+      "severity_level": 2,
+      "store_actions": ["review_wind_hazards_outdoors", "notify_store_manager"],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "Event name pending verification against the NWS alert catalog. No wind speed threshold is set.",
+      "source_urls": [
+        "https://api.weather.gov/openapi.json"
+      ]
+    },
+    {
+      "rule_id": "nws_flood_warning",
+      "group_id": "nws_alert_cold_wind_flood",
+      "label": "NWS Flood or Flash Flood Warning for the store's forecast zone",
+      "status": "pending_source_verification",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "nws_event_names": ["Flood Warning", "Flash Flood Warning"],
+      "severity_level": 3,
+      "store_actions": ["review_flood_access_plan", "notify_ops_manager"],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "Event names pending verification against the NWS alert catalog. Site access and shutdown plans are owner decisions.",
+      "source_urls": [
+        "https://api.weather.gov/openapi.json"
+      ]
+    },
+    {
+      "rule_id": "aqi_unhealthy_placeholder",
+      "group_id": "air_quality_aqi",
+      "label": "AQI band for air quality review (thresholds not yet set)",
+      "status": "pending_source_verification",
+      "effective_from": "2026-12-04",
+      "effective_to": null,
+      "min_inclusive": null,
+      "max_exclusive": null,
+      "severity_level": 2,
+      "store_actions": ["review_air_quality_plan"],
+      "human_review_required": true,
+      "auto_close_allowed": false,
+      "source_citation": "AirNow web services require an API key and are documented at the source URL. EPA AQI breakpoints have not been verified for this matrix, so no band is set.",
+      "source_urls": [
+        "https://docs.airnowapi.org/webservices/"
+      ]
+    }
+  ]
+}

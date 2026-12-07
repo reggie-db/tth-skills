@@ -1,0 +1,76 @@
+{
+  "contract_version": "0.1.0-draft",
+  "status": "draft",
+  "approved_by": "",
+  "source": {
+    "source_slug": "nws_active_alerts",
+    "agency": "NWS",
+    "display_name": "National Weather Service active alerts",
+    "source_type": "json_api",
+    "owner": "replace_with_source_owner"
+  },
+  "endpoint": {
+    "base_url": "https://api.weather.gov",
+    "documented_at": "https://www.weather.gov/documentation/services-web-api",
+    "verified_on": "2026-12-04",
+    "fetch_method": "api_get",
+    "alert_query": "/alerts/active?area={state}",
+    "point_lookup": "/points/{latitude},{longitude}",
+    "notes": "Copy the endpoint, query, and parameter names from the API specification at verification time. Filters named in the spec include area, point, zone, event, severity, urgency, and certainty."
+  },
+  "authorization": {
+    "method": "none",
+    "credential_reference_type": "",
+    "credential_reference": ""
+  },
+  "client_identity": {
+    "user_agent": "tth-food-safety-alerts/0.1.0 (replace_with_role_contact_alias)",
+    "contact_reference": "replace_with_role_mailbox_alias_reference"
+  },
+  "rights": {
+    "terms_uri": "replace_with_terms_uri_verified_by_owner",
+    "terms_reviewed_on": "",
+    "use_confirmed_by": "",
+    "approved_purposes": [],
+    "prohibited_uses": [
+      "redistribution of raw feed outside approved audiences",
+      "use as the sole basis for closing a store or changing staffing"
+    ]
+  },
+  "collection": {
+    "cadence": "PT15M",
+    "timeout_seconds": 30,
+    "max_requests_per_run": 200,
+    "rate_limit_policy": "not_public_backoff_on_429",
+    "retry_policy": "exponential_backoff_with_jitter_on_429_and_5xx",
+    "cache_ttl_seconds": 300
+  },
+  "scope": {
+    "query_types": ["active_alerts_by_state", "point_to_forecast_zone_lookup"],
+    "location_key": "store_id",
+    "geo_precision": "point_or_zone",
+    "store_coordinates_source": "replace_with_approved_store_master_reference"
+  },
+  "normalization": {
+    "canonical_model": "weather_alert_v1",
+    "preserve_raw_payload": true,
+    "source_record_key": ["alert_id"],
+    "source_timezone": "UTC",
+    "units_declared": "replace_with_units_declared_in_response_or_request"
+  },
+  "landing": {
+    "raw_table": "replace_with_catalog.schema.raw_nws_alerts",
+    "retention_days": 365,
+    "payload_storage": "variant_with_hash"
+  },
+  "operations": {
+    "acknowledgment_target_minutes": null,
+    "stop_conditions": [
+      "unexpected_http_status_pattern",
+      "rate_limit_exhausted_for_run",
+      "schema_fingerprint_change",
+      "terms_change_detected"
+    ],
+    "monitoring_reference": "replace_with_monitoring_view_reference"
+  }
+}

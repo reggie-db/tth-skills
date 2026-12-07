@@ -1,0 +1,105 @@
+{
+  "contract_id": "replace_with_contract_id",
+  "mapping_version": "0.1.0-draft",
+  "status": "draft",
+  "owner": "replace_with_owner",
+  "approved_by": "",
+  "rights": {
+    "schema_use_confirmed": false,
+    "confirmation_reference": "",
+    "allowed_purposes": [],
+    "prohibited_uses": []
+  },
+  "source": {
+    "source_slug": "replace_with_source_slug",
+    "trading_partner_profile": "replace_with_profile",
+    "landing_path": "replace_with_approved_path",
+    "file_name_pattern": "*.xml",
+    "routing_discriminator": "unresolved"
+  },
+  "message": {
+    "standard_family": "pos_back_office",
+    "standard_name": "Conexxus or NAXML",
+    "standard_version": "replace_with_authorized_version",
+    "message_type": "replace_with_message_type",
+    "direction": "report",
+    "grain": "replace_with_one_row_grain"
+  },
+  "xsd": {
+    "entrypoint": "schemas/message.xsd",
+    "bundle_sha256": "replace_with_64_lowercase_hex",
+    "files": [
+      {
+        "path": "schemas/message.xsd",
+        "sha256": "replace_with_64_lowercase_hex"
+      }
+    ]
+  },
+  "xml": {
+    "row_tag": "replace_with_record_element",
+    "namespace_policy": "preserve",
+    "namespace_collision_reviewed": false,
+    "attribute_prefix": "_",
+    "value_tag": "_VALUE",
+    "encoding": "UTF-8",
+    "date_format": "yyyy-MM-dd",
+    "timestamp_format": "yyyy-MM-dd'T'HH:mm:ss[.SSS][XXX]",
+    "timestamp_ntz_format": "yyyy-MM-dd'T'HH:mm:ss[.SSS]",
+    "reader_case_sensitive": true,
+    "mode": "PERMISSIVE",
+    "corrupt_record_column": "_corrupt_record",
+    "rescued_data_column": "_rescued_data"
+  },
+  "target": {
+    "bronze_table": "bronze_replace_with_message",
+    "quarantine_table": "quarantine_replace_with_message",
+    "silver_table": "silver_replace_with_message",
+    "primary_key": [],
+    "source_document_id_column": "",
+    "source_record_id_column": "",
+    "event_time_column": "",
+    "sequence_columns": [],
+    "delete_condition": "",
+    "correction_mode": "append"
+  },
+  "mappings": [
+    {
+      "source_path": "replace.with.authorized.path",
+      "target_column": "replace_with_target_column",
+      "target_type": "STRING",
+      "required": false,
+      "preserve_source": true,
+      "transform": "identity",
+      "timezone": "",
+      "unit": "",
+      "currency": "",
+      "code_map": {}
+    }
+  ],
+  "business_rules": {
+    "required_columns": [],
+    "allowed_code_sets": {},
+    "reconciliation_rules": [],
+    "crosswalks": [],
+    "unknown_value_policy": "quarantine"
+  },
+  "privacy": {
+    "classification": "confidential",
+    "sensitive_source_paths": [],
+    "tokenized_target_columns": [],
+    "masked_target_columns": [],
+    "raw_retention_days": null,
+    "silver_retention_days": null
+  },
+  "operations": {
+    "cadence": "PT1H",
+    "backfill_boundary": "",
+    "expected_files_per_run": null,
+    "expected_records_per_file": null,
+    "alert_recipients": [],
+    "stop_conditions": [
+      "unknown_xsd_fingerprint",
+      "ambiguous_contract_routing"
+    ]
+  }
+}
